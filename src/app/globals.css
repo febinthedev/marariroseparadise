@@ -1,26 +1,307 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-anek), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-heading: var(--font-anek), ui-sans-serif, system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-sea: var(--sea);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+  Palette: Kerala house paint.
+  limewash #F2F5F0 · palm ink #0E2B25 · backwater #1D5546
+  mint plaster #CDE7DC · hibiscus #B8235A
+*/
+:root {
+  --background: #f2f5f0;
+  --foreground: #0e2b25;
+  --card: #fafcf9;
+  --card-foreground: #0e2b25;
+  --popover: #fafcf9;
+  --popover-foreground: #0e2b25;
+  --primary: #b8235a;
+  --primary-foreground: #ffffff;
+  --secondary: #cde7dc;
+  --secondary-foreground: #0e2b25;
+  --muted: #e2ebe5;
+  --muted-foreground: #4a615a;
+  --accent: #dcece4;
+  --accent-foreground: #0e2b25;
+  --destructive: #b42318;
+  --border: #c5d6cd;
+  --input: #aac2b6;
+  --ring: #b8235a;
+  --sea: #9fd0c6;
+  --chart-1: #b8235a;
+  --chart-2: #1d5546;
+  --chart-3: #cde7dc;
+  --chart-4: #4a615a;
+  --chart-5: #0e2b25;
+  --radius: 0.375rem;
+  --sidebar: #fafcf9;
+  --sidebar-foreground: #0e2b25;
+  --sidebar-primary: #b8235a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #dcece4;
+  --sidebar-accent-foreground: #0e2b25;
+  --sidebar-border: #c5d6cd;
+  --sidebar-ring: #b8235a;
+}
+
+/* The "dark" scope is the backwater-green band used behind the enquiry form. */
+.dark {
+  --background: #1d5546;
+  --foreground: #f2f5f0;
+  --card: #22604f;
+  --card-foreground: #f2f5f0;
+  --popover: #fafcf9;
+  --popover-foreground: #0e2b25;
+  --primary: #b8235a;
+  --primary-foreground: #ffffff;
+  --secondary: #2a6b59;
+  --secondary-foreground: #f2f5f0;
+  --muted: #255f4f;
+  --muted-foreground: #b8d3c8;
+  --accent: #2a6b59;
+  --accent-foreground: #f2f5f0;
+  --destructive: #ffb4ab;
+  --border: rgb(242 245 240 / 0.18);
+  --input: rgb(242 245 240 / 0.3);
+  --ring: #f4a3bc;
+  --sea: #9fd0c6;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 1rem;
+    text-rendering: optimizeLegibility;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Condensed, heavy Anek: the hand-painted signboard voice. */
+@utility font-display {
+  font-family: var(--font-anek), ui-sans-serif, system-ui, sans-serif;
+  font-variation-settings: "wdth" 75;
+  font-weight: 720;
+  letter-spacing: -0.012em;
+  line-height: 0.9;
+}
+
+@utility font-narrow {
+  font-variation-settings: "wdth" 88;
+}
+
+/* Running text: Source Serif with a little more air than sans. */
+@utility prose-serif {
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-optical-sizing: auto;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+/*
+  The walk to the sea. Phones: a vertical line down the left with stops
+  stacked beside it. Desktop: a four-column grid where photos stand on a
+  horizontal line and the text hangs beneath it.
+*/
+.walk-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  padding-left: 2.75rem;
+  list-style: none;
+  view-timeline-name: --walk;
+}
+
+.walk-track::before,
+.walk-track::after {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.75rem;
+  width: 3px;
+  border-radius: 3px;
+}
+
+.walk-track::before {
+  background: color-mix(in oklab, var(--foreground) 16%, transparent);
+}
+
+.walk-track::after {
+  background: var(--primary);
+  animation-range: cover 8% cover 80%;
+}
+
+.walk-stop {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.walk-marker {
+  position: absolute;
+  top: 0.25rem;
+  left: -2.75rem;
+  display: flex;
+  width: 1.6875rem;
+  justify-content: center;
+}
+
+@media (min-width: 1024px) {
+  .walk-track {
+    display: grid;
+    grid-template-columns: 3fr 3fr 3fr 4fr;
+    grid-template-rows: auto 2.25rem auto;
+    column-gap: 2rem;
+    row-gap: 1.25rem;
+    padding-left: 0;
+  }
+
+  /* The line runs from the first stop to the last stop's dot. */
+  .walk-track::before,
+  .walk-track::after {
+    position: static;
+    grid-row: 2;
+    grid-column: 1 / 4;
+    align-self: center;
+    width: auto;
+    height: 3px;
+    margin-right: calc(-2rem - 0.5rem);
+  }
+
+  .walk-track::after {
+    animation-range: cover 15% cover 60%;
+  }
+
+  .walk-stop {
+    grid-row: 1 / span 3;
+    display: grid;
+    grid-template-rows: subgrid;
+    gap: 0;
+    row-gap: 1.25rem;
+  }
+
+  .walk-stop:nth-child(1) {
+    grid-column: 1;
+  }
+  .walk-stop:nth-child(2) {
+    grid-column: 2;
+  }
+  .walk-stop:nth-child(3) {
+    grid-column: 3;
+  }
+  .walk-stop:nth-child(4) {
+    grid-column: 4;
+  }
+
+  .walk-photo {
+    align-self: end;
+  }
+
+  .walk-marker {
+    position: static;
+    width: auto;
+    align-items: center;
+    justify-content: flex-start;
+  }
+}
+
+/* The walk-to-the-sea line fills as the section scrolls through view. */
+@keyframes walk-fill-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes walk-fill-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Without scroll-timeline support, or with reduced motion, the line is simply drawn in full. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .walk-track::after {
+      transform-origin: center top;
+      animation-name: walk-fill-y;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-duration: auto;
+      animation-timeline: --walk;
+    }
+
+    @media (min-width: 1024px) {
+      .walk-track::after {
+        transform-origin: left center;
+        animation-name: walk-fill-x;
+      }
+    }
+  }
 }
