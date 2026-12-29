@@ -23,7 +23,7 @@ export function Hero() {
           </h1>
           <p
             lang="ml"
-            className="text-[clamp(1.5rem,1rem+2.4vw,3rem)] leading-tight font-semibold text-primary"
+            className="text-[clamp(1.5rem,1rem+2.4vw,3rem)] leading-tight font-semibold text-muted-foreground"
           >
             {site.nameMalayalam}
           </p>

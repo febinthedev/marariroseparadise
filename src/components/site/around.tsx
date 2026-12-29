@@ -31,7 +31,7 @@ const scenes = [
 
 export function Around() {
   return (
-    <section id="around" aria-labelledby="around-title" className="bg-secondary">
+    <section id="around" aria-labelledby="around-title" className="border-t border-border">
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <h2

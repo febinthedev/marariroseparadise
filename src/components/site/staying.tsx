@@ -38,7 +38,7 @@ export function Staying() {
           <ul className="grid gap-x-10 sm:grid-cols-2">
             {included.map(({ icon: Icon, title, text }) => (
               <li key={title} className="flex gap-4 border-t border-border py-5">
-                <Icon aria-hidden="true" className="mt-1 size-5 shrink-0 text-primary" />
+                <Icon aria-hidden="true" className="mt-1 size-5 shrink-0 text-muted-foreground" />
                 <div className="flex flex-col gap-1">
                   <p className="text-lg font-semibold leading-snug">{title}</p>
                   <p className="prose-serif text-foreground/75">{text}</p>

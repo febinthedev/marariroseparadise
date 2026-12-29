@@ -70,7 +70,7 @@ export function Rooms() {
                   <h3 id={`room-${room.id}`} className="font-display text-5xl sm:text-6xl">
                     {room.name}
                   </h3>
-                  <p className="font-narrow text-lg font-semibold text-primary">{room.sleeps}</p>
+                  <p className="font-narrow text-lg font-semibold text-muted-foreground">{room.sleeps}</p>
                 </div>
                 <p className="prose-serif text-lg text-foreground/85">{room.summary}</p>
                 <ul className="flex flex-col border-t border-border">
@@ -82,7 +82,7 @@ export function Rooms() {
                         className="flex items-center gap-3 border-b border-border py-3 text-[1.0625rem]"
                       >
                         {Icon ? (
-                          <Icon aria-hidden="true" className="size-5 shrink-0 text-primary" />
+                          <Icon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
                         ) : null}
                         {feature}
                       </li>

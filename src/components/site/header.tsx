@@ -82,7 +82,7 @@ export function SiteHeader() {
                       render={
                         <a
                           href={link.href}
-                          className="font-display block py-3 text-3xl outline-none focus-visible:text-primary"
+                          className="font-display block py-3 text-3xl outline-none focus-visible:underline focus-visible:underline-offset-4"
                         />
                       }
                     >

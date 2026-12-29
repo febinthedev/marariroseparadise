@@ -23,7 +23,7 @@ export function Questions() {
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-primary underline underline-offset-4"
+              className="font-semibold text-foreground underline underline-offset-4"
             >
               Message us on WhatsApp
             </a>{" "}

@@ -26,7 +26,7 @@ function AreaSketch() {
       {/* Arabian Sea */}
       <path
         d="M0 0H108C116 70 104 150 114 230S126 390 124 480H0Z"
-        className="fill-sea"
+        className="fill-background"
       />
       <g className="stroke-foreground/25" strokeWidth="2" strokeLinecap="round" fill="none">
         <path d="M30 60q8-6 16 0t16 0" />
@@ -47,7 +47,7 @@ function AreaSketch() {
       {/* Backwaters to the east */}
       <path
         d="M360 0H306C318 60 296 130 316 196S300 330 322 400 310 450 316 480H360Z"
-        className="fill-sea"
+        className="fill-background"
       />
       <text
         x="338"
@@ -90,19 +90,19 @@ function AreaSketch() {
       {/* The lane from the homestay to the sea */}
       <path
         d="M168 262C150 258 136 262 118 258"
-        className="stroke-primary"
+        className="stroke-foreground"
         strokeWidth="2.5"
         strokeDasharray="2 6"
         strokeLinecap="round"
         fill="none"
       />
-      <text x="138" y="246" textAnchor="middle" className="fill-primary text-[14px] font-semibold">
+      <text x="138" y="246" textAnchor="middle" className="fill-foreground text-[14px] font-semibold">
         200 m
       </text>
 
       {/* The homestay */}
-      <circle cx="172" cy="262" r="15" className="fill-primary/20" />
-      <circle cx="172" cy="262" r="7" className="fill-primary" />
+      <circle cx="172" cy="262" r="15" className="fill-primary/60" />
+      <circle cx="172" cy="262" r="7" className="fill-primary stroke-foreground" strokeWidth="2.5" />
       <text x="194" y="262" className="fill-foreground text-[16px] font-bold">Marari Rose</text>
       <text x="194" y="279" className="fill-foreground text-[16px] font-bold">Paradise</text>
       <text x="194" y="298" className="fill-foreground/70 text-[14px]">Kattoor</text>

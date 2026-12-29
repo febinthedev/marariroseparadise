@@ -47,8 +47,9 @@ const stops: Stop[] = [
 ]
 
 export function Walk() {
+  // "dark" makes this a palm-green band; paddy marks the walk itself.
   return (
-    <section id="walk" aria-labelledby="walk-title" className="bg-secondary text-secondary-foreground">
+    <section id="walk" aria-labelledby="walk-title" className="dark bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <div className="flex max-w-2xl flex-col gap-5">
           <h2 id="walk-title" className="font-display text-[clamp(3.25rem,2rem+5vw,6.5rem)]">
@@ -78,7 +79,7 @@ export function Walk() {
                 <div className="walk-marker" aria-hidden="true">
                   <span
                     className={cn(
-                      "block rounded-full border-[3px] border-secondary",
+                      "block rounded-full border-[3px] border-background",
                       isLast ? "size-5 bg-primary" : "size-4 bg-foreground"
                     )}
                   />

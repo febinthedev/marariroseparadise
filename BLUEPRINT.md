@@ -28,17 +28,17 @@ In scroll order. "Band" is the background colour of the section.
 
 | ID | Part | Anchor | Band | File |
 |---|---|---|---|---|
-| G1 | Header (sticky) | | Limewash, translucent | `src/components/site/header.tsx` |
-| S1 | Hero | `#top` | Limewash | `src/components/site/hero.tsx` |
-| S2 | The walk to the sea | `#walk` | Mint | `src/components/site/walk.tsx` |
-| S3 | Rooms | `#rooms` | Limewash | `src/components/site/rooms.tsx` |
-| S4 | Staying with us | none | Limewash, rule on top | `src/components/site/staying.tsx` |
-| S5 | Around Marari | `#around` | Mint | `src/components/site/around.tsx` |
-| S6 | Ask about your dates | `#enquire` | Backwater green | `src/components/site/enquire.tsx`, `enquiry-form.tsx` |
-| S7 | Find us | `#find-us` | Limewash | `src/components/site/find-us.tsx` |
-| S8 | Questions | `#questions` | Limewash, rule on top | `src/components/site/questions.tsx` |
-| G2 | Footer | | Palm ink | `src/components/site/footer.tsx` |
-| G3 | Phone action bar | | Limewash, fixed to bottom | `src/components/site/mobile-bar.tsx` |
+| G1 | Header (sticky) | | Sea mist, translucent | `src/components/site/header.tsx` |
+| S1 | Hero | `#top` | Sea mist | `src/components/site/hero.tsx` |
+| S2 | The walk to the sea | `#walk` | Palm (deep green band) | `src/components/site/walk.tsx` |
+| S3 | Rooms | `#rooms` | Sea mist | `src/components/site/rooms.tsx` |
+| S4 | Staying with us | none | Sea mist, rule on top | `src/components/site/staying.tsx` |
+| S5 | Around Marari | `#around` | Sea mist, rule on top | `src/components/site/around.tsx` |
+| S6 | Ask about your dates | `#enquire` | Palm (deep green band) | `src/components/site/enquire.tsx`, `enquiry-form.tsx` |
+| S7 | Find us | `#find-us` | Sea mist | `src/components/site/find-us.tsx` |
+| S8 | Questions | `#questions` | Sea mist, rule on top | `src/components/site/questions.tsx` |
+| G2 | Footer | | Palm | `src/components/site/footer.tsx` |
+| G3 | Phone action bar | | Sea mist, fixed to bottom | `src/components/site/mobile-bar.tsx` |
 
 The page is assembled in `src/app/page.tsx`, wrapped in `EnquiryProvider` so the Rooms buttons can set the room in the form.
 
@@ -64,7 +64,7 @@ The page is assembled in `src/app/page.tsx`, wrapped in `EnquiryProvider` so the
 +------------------------------------------+----------------------+
 | Marari Rose                              |                      |
 | Paradise            (huge, condensed)    |   Beach photo        |
-| മാരാരി റോസ് പാരഡൈസ്   (pink)              |   portrait 4:5       |
+| മാരാരി റോസ് പാരഡൈസ്   (muted palm)        |   portrait 4:5       |
 |                                          |                      |
 | A family homestay in Kattoor, ...        |                      |
 | [Ask about your dates] [See the rooms]   |                      |
@@ -85,7 +85,7 @@ The walk to the sea
 From our gate to Kattoor Beach is 200 metres, about three minutes on foot. ...
 
  [home]        [lane, tall]     [boats]        [SEA, tall + wider]
- ●━━━━━━━━━━━━━━●━━━━━━━━━━━━━━━━●━━━━━━━━━━━━━━●   line fills pink as you scroll
+ ●━━━━━━━━━━━━━━●━━━━━━━━━━━━━━━━●━━━━━━━━━━━━━━●   paddy line fills as you scroll (palm band)
  0 m                                            200 m
  Your room     The coconut lane  The fishing boats  Kattoor Beach
  text          text              text               text
@@ -185,7 +185,7 @@ Anything else? [                ]                  [ Send on WhatsApp ]
                                                    Prefer to talk? Call +91 ...
 ```
 
-- Dark band. The `dark` class on the section swaps in the backwater-green colours, so the shadcn controls follow automatically.
+- Dark band. The `dark` class on the section swaps in the palm-band colours (mist text on palm), so the shadcn controls follow automatically. The main button is paddy with palm text.
 - Dates: a range calendar in a popover. It shows two months from 768 px and one below that. Past dates are disabled, the stay must be at least one night, and the popover closes once both dates are picked.
 - Guests: adults 1 to 8, children 0 to 6.
 - Room: single choice. The default is "Not sure yet".
@@ -262,7 +262,7 @@ Photos for this preview from Unsplash, by <photographer names>.
 
 | What | How it behaves |
 |---|---|
-| Walk line (S2) | Fills pink as S2 scrolls through the screen, using CSS scroll-driven animation. With reduced motion turned on, or in browsers without support, the line is simply drawn in full |
+| Walk line (S2) | A paddy line on the palm band that fills as S2 scrolls through the screen; the beach dot is paddy too, the other dots mist. It is revealed with a clip, not scaled. It uses CSS scroll-driven animation. With reduced motion turned on, or in browsers without support, the line is simply drawn in full |
 | Room buttons (S3) | Select the room in S6, smooth-scroll to it and focus Dates |
 | Anchor links | Smooth scroll with 80 px clearance for the sticky header. Instant when reduced motion is on |
 | Mobile menu (G1) | Side sheet. It closes when a link is tapped |
@@ -274,20 +274,39 @@ Photos for this preview from Unsplash, by <photographer names>.
 
 ### Colours
 
-From Kerala house paint. Defined in `src/app/globals.css`.
+Three colours, used by the 60-30-10 rule. Every other shade (muted text, borders, input outlines, the map's land, hover fills) is mixed from these three with `color-mix()` in `src/app/globals.css`, so changing a source colour changes the whole site.
 
-| Name | Hex | Used for |
-|---|---|---|
-| Limewash | `#F2F5F0` | Page background |
-| Palm ink | `#0E2B25` | Text, footer background |
-| Backwater | `#1D5546` | Enquiry band (S6) |
-| Mint plaster | `#CDE7DC` | S2 and S5 bands, map paper |
-| Hibiscus | `#B8235A` | The one accent: buttons, distance labels, Malayalam name, icons |
-| Sea | `#9FD0C6` | Water on the sketch map |
-| Muted text | `#4A615A` | Secondary text |
-| Rule | `#C5D6CD` | Borders and dividers |
+| Share | Name | Hex | Token | Job |
+|---|---|---|---|---|
+| 60% | Sea mist | `#E6F2F1` | `--mist` → `background` | The calm of the sea. Background of every light section, the header, the phone bar, popovers, and the sea on the map. Text colour on palm bands |
+| 30% | Palm | `#123F31` | `--palm` → `foreground` | Kerala greenery. All text and headings on light sections, the S2 and S6 bands, the footer |
+| 10% | Paddy | `#A6D464` | `--paddy` → `primary` | Freshness. Only what you act on or follow: every filled button, the walk line and beach dot, the S2 distance labels, the map pin, selected dates, the focus ring on palm bands |
 
-Hibiscus was deepened from `#C8285A` so the small labels on mint pass contrast. The main text and background pairs were checked against WCAG AA (4.5:1 or better).
+Rules for using them:
+
+- Paddy is never text on sea mist (it would be unreadable). On light sections it only appears as a fill, with palm text on it. Paddy text is allowed only on palm.
+- Icons, "Sleeps 4" and the Malayalam name use muted palm, not paddy, so paddy keeps meaning "do something".
+- Palm bands use the `dark` class: background becomes palm, text becomes mist, paddy stays the accent.
+- On the map, land is palm mixed 12% into mist, and the sea and backwaters are plain sea mist.
+- The one colour outside the three is `--destructive` (error red), which only shows on a form error.
+
+Contrast, checked with a script that mixes in OKLab like the browser does:
+
+| Pair | Ratio |
+|---|---|
+| Palm on sea mist | 10.3:1 |
+| Muted palm (78%) on sea mist | 5.8:1 |
+| Palm text on paddy (buttons) | 6.9:1 |
+| Sea mist on palm | 10.3:1 |
+| Muted mist (76%) on palm | 6.5:1 |
+| Paddy on palm (S2 labels, focus ring) | 6.9:1 |
+| Palm on map land | 8.6:1 |
+
+Paddy against sea mist is only 1.5:1, which is why paddy is never used for text or thin lines on light sections. Buttons are still found by their palm text.
+
+The first two palettes (hibiscus pink, then a nine-colour green-and-sea set) were replaced because they used too many colours.
+
+`#3F7A4A` was considered as the accent and turned down (2026-12-29): it reaches only 2.3:1 against palm, so it would vanish on the walk and enquiry bands, and it reads as a lighter palm rather than a separate accent. Paddy stays.
 
 ### Type
 
