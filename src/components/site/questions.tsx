@@ -13,7 +13,7 @@ export function Questions() {
         <div className="flex flex-col gap-5 lg:col-span-4">
           <h2
             id="questions-title"
-            className="font-display text-[clamp(3.25rem,2rem+5vw,6.5rem)]"
+            className="font-display text-[clamp(2.5rem,1.9rem+2.6vw,4.25rem)]"
           >
             Questions
           </h2>

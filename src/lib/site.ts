@@ -12,7 +12,6 @@
 
 export const site = {
   name: "Marari Rose Paradise",
-  nameMalayalam: "മാരാരി റോസ് പാരഡൈസ്",
   kind: "Homestay",
   phoneDisplay: "+91 89434 15172",
   phoneHref: "tel:+918943415172",

@@ -8,12 +8,9 @@ export function SiteFooter() {
     <footer className="bg-foreground pb-24 text-background sm:pb-0">
       <div className="mx-auto flex max-w-7xl flex-col gap-14 px-5 py-16 sm:px-8 lg:py-20">
         <div className="grid gap-10 lg:grid-cols-12">
-          <div className="flex flex-col gap-3 lg:col-span-6">
-            <p className="font-display text-[clamp(3rem,2rem+4vw,5.5rem)]">{site.name}</p>
-            <p lang="ml" className="text-2xl font-semibold text-background/70">
-              {site.nameMalayalam}
-            </p>
-          </div>
+          <p className="font-display text-[clamp(2.5rem,1.9rem+2.6vw,4.25rem)] lg:col-span-6">
+            {site.name}
+          </p>
 
           <address className="prose-serif text-lg not-italic text-background/85 lg:col-span-3">
             {site.address.line1}

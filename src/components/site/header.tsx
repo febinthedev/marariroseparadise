@@ -1,5 +1,6 @@
 "use client"
 
+import { useSyncExternalStore } from "react"
 import { MenuIcon, PhoneIcon } from "lucide-react"
 
 import { WhatsAppIcon } from "@/components/icons/whatsapp"
@@ -15,16 +16,45 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { navLinks, site, whatsappLink } from "@/lib/site"
+import { cn } from "@/lib/utils"
+
+function subscribeToScroll(onChange: () => void) {
+  window.addEventListener("scroll", onChange, { passive: true })
+  window.addEventListener("resize", onChange)
+  return () => {
+    window.removeEventListener("scroll", onChange)
+    window.removeEventListener("resize", onChange)
+  }
+}
+
+/** What the header is sitting on: a light section (the hero included) or a palm band. */
+function getSurface() {
+  const middle = 32 // half the 4rem header
+  const onPalm = Array.from(document.querySelectorAll("main > .dark, footer")).some((band) => {
+    const { top, bottom } = band.getBoundingClientRect()
+    return top <= middle && bottom > middle
+  })
+  return onPalm ? "palm" : "light"
+}
 
 export function SiteHeader() {
+  // A mostly solid bar that takes the colour of the section beneath it. The text
+  // turns light over the palm bands.
+  const surface = useSyncExternalStore(subscribeToScroll, getSurface, () => "light")
+
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md supports-[backdrop-filter]:bg-background/75">
+    <header
+      className={cn(
+        "sticky top-0 z-40 bg-background/88 text-foreground backdrop-blur-lg transition-[background-color,color] duration-300 motion-reduce:transition-none",
+        surface === "palm" && "dark"
+      )}
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-5 sm:px-8">
         <a
           href="#top"
           className="flex flex-col leading-none outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          <span className="font-display text-2xl">{site.name}</span>
+          <span className="font-display text-[1.75rem] [--display-weight:650]">{site.name}</span>
           <span className="sr-only">, back to top</span>
         </a>
 
@@ -45,9 +75,10 @@ export function SiteHeader() {
         </nav>
 
         <Button
+          variant="outline"
           nativeButton={false}
           render={<a href={whatsappLink()} target="_blank" rel="noopener noreferrer" />}
-          className="ml-auto hidden sm:inline-flex lg:ml-0"
+          className="ml-auto hidden border-foreground/35 bg-transparent hover:bg-background/60 sm:inline-flex lg:ml-0"
         >
           <WhatsAppIcon data-icon="inline-start" />
           WhatsApp us

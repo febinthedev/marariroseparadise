@@ -36,7 +36,7 @@ export function Around() {
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <h2
             id="around-title"
-            className="font-display text-[clamp(3.25rem,2rem+5vw,6.5rem)] lg:col-span-6"
+            className="font-display text-[clamp(2.5rem,1.9rem+2.6vw,4.25rem)] lg:col-span-6"
           >
             Around Marari
           </h2>

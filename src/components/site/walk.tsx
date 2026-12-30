@@ -52,7 +52,7 @@ export function Walk() {
     <section id="walk" aria-labelledby="walk-title" className="dark bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <div className="flex max-w-2xl flex-col gap-5">
-          <h2 id="walk-title" className="font-display text-[clamp(3.25rem,2rem+5vw,6.5rem)]">
+          <h2 id="walk-title" className="font-display text-[clamp(2.5rem,1.9rem+2.6vw,4.25rem)]">
             The walk to the sea
           </h2>
           <p className="prose-serif text-lg sm:text-xl">
@@ -90,7 +90,7 @@ export function Walk() {
                   <p
                     aria-hidden={stop.mark ? undefined : true}
                     className={cn(
-                      "font-narrow text-lg font-semibold text-primary tabular-nums",
+                      "text-lg font-semibold text-primary tabular-nums",
                       !stop.mark && "max-lg:hidden"
                     )}
                   >

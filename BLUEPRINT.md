@@ -28,7 +28,7 @@ In scroll order. "Band" is the background colour of the section.
 
 | ID | Part | Anchor | Band | File |
 |---|---|---|---|---|
-| G1 | Header (sticky) | | Sea mist, translucent | `src/components/site/header.tsx` |
+| G1 | Header (sticky) | | Mostly solid, takes the colour of the section beneath | `src/components/site/header.tsx` |
 | S1 | Hero | `#top` | Sea mist | `src/components/site/hero.tsx` |
 | S2 | The walk to the sea | `#walk` | Palm (deep green band) | `src/components/site/walk.tsx` |
 | S3 | Rooms | `#rooms` | Sea mist | `src/components/site/rooms.tsx` |
@@ -52,6 +52,8 @@ The page is assembled in `src/app/page.tsx`, wrapped in `EnquiryProvider` so the
 [Marari Rose Paradise]      Rooms  The walk  Around Marari  Find us  Questions  [WhatsApp us]
 ```
 
+- A mostly solid bar at every scroll position, the top of the page included: 88% sea mist, or 88% palm over the palm bands and footer, blurred. Over those it takes the `dark` class, so its text turns light. The user tried a transparent header and turned it down (2026-12-30).
+- **WhatsApp us** is an outline button, so the hero has only one paddy button.
 - Wordmark links to the top of the page.
 - Nav links show from 1024 px. Below that, a menu button opens a side sheet with the same links in large type, plus **WhatsApp us** and **Call +91 89434 15172** buttons.
 - The **WhatsApp us** button shows from 640 px. On phones, the action bar (G3) takes its place.
@@ -61,22 +63,25 @@ The page is assembled in `src/app/page.tsx`, wrapped in `EnquiryProvider` so the
 ### S1 Hero
 
 ```
-+------------------------------------------+----------------------+
-| Marari Rose                              |                      |
-| Paradise            (huge, condensed)    |   Beach photo        |
-| മാരാരി റോസ് പാരഡൈസ്   (muted palm)        |   portrait 4:5       |
-|                                          |                      |
-| A family homestay in Kattoor, ...        |                      |
-| [Ask about your dates] [See the rooms]   |                      |
-| (pin) Korthussery Junction, Kattoor, ... |                      |
-+------------------------------------------+----------------------+
++----------------------------------------------------------------+
+| (header, 88% solid, over the top of the photo)                 |
+| Beach photo, 78% wide      . . fades . .  Wake up where        |
+| palms on the left          . . into  . .  the palms            |
+|                            . . mist  . .  meet the sea         |
+|                                           Salt breeze in ...   |
+| sand and tide              . . . . . .    [Ask]  See the rooms |
++----------------------------------------------------------------+
 ```
 
-- The idea: a bilingual Kerala signboard, with the English name and the Malayalam beneath it.
-- Copy: "A family homestay in Kattoor, Alappuzha. Air-conditioned rooms, a terrace for slow evenings, and the Arabian Sea at the end of the lane."
-- Buttons: **Ask about your dates** goes to S6. **See the rooms** goes to S3.
-- Photo: `hero-beach.jpg`, a palm-lined beach. It's a stock photo, not Kattoor.
-- Phones: the text comes first, then the photo at no more than 70% of the screen height.
+- The idea: calm, like early morning on the beach. The photo dissolves into the sea mist page colour where the copy sits.
+- Headline: "Wake up where the palms meet the sea".
+- Copy: "Salt breeze in the morning, coconut shade by noon. A family homestay on Kerala's quiet Marari coast."
+- Decided with the user (2026-12-29): elegant and peaceful, light type. Sell the feeling of the sea and greenery, with no "200 metres" fact here. English only, because most guests are foreigners.
+- Actions: **Ask about your dates** (button) goes to S6. **See the rooms** (underlined link) goes to S3.
+- Motion: one layer of mist lifts off the photo over 2.6 s on page load. Off with reduced motion.
+- Photo: `hero-beach.jpg`, a palm-lined beach. It's a stock photo, not Kattoor. A replacement needs palms or detail on the left and open sky on the right.
+- Desktop (from 1024 px): fills the screen, between 640 and 1056 px tall.
+- Phones and tablets: the photo takes the top 54% of the screen and fades out at its foot, with the headline overlapping the fade.
 
 ### S2 The walk to the sea (the main feature)
 
@@ -244,7 +249,7 @@ Message us on WhatsApp or call ... ▸ Do you serve food?
 
 ```
 Marari Rose Paradise (large)          Korthussery Junction        (wa) WhatsApp
-മാരാരി റോസ് പാരഡൈസ്                    Kattoor, Alappuzha          (ph) +91 89434 15172
+                                      Kattoor, Alappuzha          (ph) +91 89434 15172
                                       Kerala, India
 Rooms  The walk  Around Marari  Find us  Questions
 ───────────────────────────────────────────────
@@ -266,6 +271,8 @@ Photos for this preview from Unsplash, by <photographer names>.
 | Room buttons (S3) | Select the room in S6, smooth-scroll to it and focus Dates |
 | Anchor links | Smooth scroll with 80 px clearance for the sticky header. Instant when reduced motion is on |
 | Mobile menu (G1) | Side sheet. It closes when a link is tapped |
+| Hero mist (S1) | Lifts once on page load. Off with reduced motion |
+| Header (G1) | Swaps to a palm bar with light text over palm bands |
 | Hover and focus | Standard shadcn focus rings. No other animation by design |
 
 ---
@@ -285,7 +292,7 @@ Three colours, used by the 60-30-10 rule. Every other shade (muted text, borders
 Rules for using them:
 
 - Paddy is never text on sea mist (it would be unreadable). On light sections it only appears as a fill, with palm text on it. Paddy text is allowed only on palm.
-- Icons, "Sleeps 4" and the Malayalam name use muted palm, not paddy, so paddy keeps meaning "do something".
+- Icons and "Sleeps 4" use muted palm, not paddy, so paddy keeps meaning "do something".
 - Palm bands use the `dark` class: background becomes palm, text becomes mist, paddy stays the accent.
 - On the map, land is palm mixed 12% into mist, and the sea and backwaters are plain sea mist.
 - The one colour outside the three is `--destructive` (error red), which only shows on a form error.
@@ -312,14 +319,14 @@ The first two palettes (hibiscus pink, then a nine-colour green-and-sea set) wer
 
 | Face | Role | Settings |
 |---|---|---|
-| Anek Malayalam (variable width and weight) | Headings, buttons, labels, the Malayalam name | `font-display`: width 75, weight 720, line height 0.9. `font-narrow`: width 88 |
+| Ysabeau (variable weight, light humanist sans) | Headings, buttons, labels | `font-display`: weight 320, line height 1.06; set `--display-weight` to override it (hero headline 520, wordmark 650). Lining figures on |
 | Source Serif 4 | Paragraphs and captions | `prose-serif`: line height 1.62 |
 
 | Element | Size |
 |---|---|
-| Hero name | Fluid, 76 to 172 px |
-| Section headings | Fluid, 52 to 104 px |
-| Room names | 48 to 60 px |
+| Hero headline | Fluid, 44 to 80 px |
+| Section headings | Fluid, 40 to 68 px |
+| Room names | 36 to 48 px |
 | Walk stop titles | 32 to 36 px |
 | Body serif | 17 to 22 px |
 
@@ -334,7 +341,7 @@ The first two palettes (hibiscus pink, then a nine-colour green-and-sea set) wer
 
 | Component | Change |
 |---|---|
-| `button.tsx` | Default size is 36 px tall, `lg` 44 px, `icon-lg` 44 px square |
+| `button.tsx` | Default size is 36 px tall with 17 px text, `lg` 44 px with 18 px text, `icon-lg` 44 px square |
 | `toggle.tsx` | `lg` is 44 px. Pressed state is inverted (dark fill, light text) |
 | `input.tsx`, `textarea.tsx` | 44 px tall, 16 px text at every size |
 | `label.tsx`, `field.tsx` | Labels and titles at 16 px |
@@ -371,7 +378,7 @@ All distances in S5 and S7 are estimated from map coordinates and labelled "abou
 
 ### Not on the site
 
-Guest reviews, a price for each room, live availability, online payment, house rules beyond check-in times, and any Malayalam beyond the name.
+Guest reviews, a price for each room, live availability, online payment, house rules beyond check-in times, and any Malayalam (removed 2026-12-29: most guests are foreigners).
 
 ---
 

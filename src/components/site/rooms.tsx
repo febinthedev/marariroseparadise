@@ -31,7 +31,7 @@ export function Rooms() {
       <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
         <h2
           id="rooms-title"
-          className="font-display text-[clamp(3.25rem,2rem+5vw,6.5rem)] lg:col-span-6"
+          className="font-display text-[clamp(2.5rem,1.9rem+2.6vw,4.25rem)] lg:col-span-6"
         >
           Rooms
         </h2>
@@ -67,10 +67,10 @@ export function Rooms() {
                 )}
               >
                 <div className="flex flex-col gap-2">
-                  <h3 id={`room-${room.id}`} className="font-display text-5xl sm:text-6xl">
+                  <h3 id={`room-${room.id}`} className="font-display text-4xl sm:text-5xl">
                     {room.name}
                   </h3>
-                  <p className="font-narrow text-lg font-semibold text-muted-foreground">{room.sleeps}</p>
+                  <p className="text-lg font-semibold text-muted-foreground">{room.sleeps}</p>
                 </div>
                 <p className="prose-serif text-lg text-foreground/85">{room.summary}</p>
                 <ul className="flex flex-col border-t border-border">

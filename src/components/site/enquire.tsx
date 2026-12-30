@@ -12,7 +12,7 @@ export function Enquire() {
         <div className="flex max-w-2xl flex-col gap-5">
           <h2
             id="enquire-title"
-            className="font-display text-[clamp(3.25rem,2rem+5vw,6.5rem)]"
+            className="font-display text-[clamp(2.5rem,1.9rem+2.6vw,4.25rem)]"
           >
             Ask about your dates
           </h2>

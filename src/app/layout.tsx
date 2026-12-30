@@ -1,13 +1,12 @@
 import type { Metadata, Viewport } from "next"
-import { Anek_Malayalam, Source_Serif_4 } from "next/font/google"
+import { Source_Serif_4, Ysabeau } from "next/font/google"
 
 import "./globals.css"
 
-// Anek covers Latin and Malayalam, with a width axis for the condensed display cut.
-const anek = Anek_Malayalam({
-  variable: "--font-anek",
-  subsets: ["latin", "malayalam"],
-  axes: ["wdth"],
+// A light humanist sans with old-book proportions: headings and interface text.
+const ysabeau = Ysabeau({
+  variable: "--font-ysabeau",
+  subsets: ["latin"],
   display: "swap",
 })
 
@@ -38,7 +37,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${anek.variable} ${sourceSerif.variable} antialiased`}>
+    <html lang="en" className={`${ysabeau.variable} ${sourceSerif.variable} antialiased`}>
       <body className="min-h-svh">
         <a
           href="#main"

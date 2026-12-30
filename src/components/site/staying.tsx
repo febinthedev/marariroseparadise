@@ -31,7 +31,7 @@ export function Staying() {
         <div className="flex flex-col gap-10 lg:col-span-7">
           <h2
             id="staying-title"
-            className="font-display text-[clamp(3.25rem,2rem+5vw,6.5rem)]"
+            className="font-display text-[clamp(2.5rem,1.9rem+2.6vw,4.25rem)]"
           >
             Staying with us
           </h2>

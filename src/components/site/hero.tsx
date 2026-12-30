@@ -1,63 +1,64 @@
 import Image from "next/image"
-import { MapPinIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { photos } from "@/lib/photos"
-import { site } from "@/lib/site"
 
+/*
+  Morning on the beach. The photo runs up behind the header, and dissolves into
+  the page colour where the copy sits: to the right on desktop, at its foot
+  below that. On load, one layer of mist lifts (.hero-mist in globals.css).
+*/
 export function Hero() {
   return (
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="mx-auto grid max-w-7xl gap-10 px-5 pt-10 pb-20 sm:px-8 lg:grid-cols-12 lg:items-end lg:gap-12 lg:pt-16 lg:pb-28"
+      className="relative isolate -mt-16 overflow-hidden lg:h-svh lg:max-h-[66rem] lg:min-h-[40rem]"
     >
-      <div className="flex flex-col gap-8 lg:col-span-7 lg:pb-4">
-        {/* A Kerala signboard: the English name with the Malayalam set beneath it. */}
-        <div className="flex flex-col gap-3">
-          <h1
-            id="hero-title"
-            className="font-display text-[clamp(4.75rem,2.2rem+10.5vw,10.75rem)] text-balance"
-          >
-            Marari Rose Paradise
-          </h1>
-          <p
-            lang="ml"
-            className="text-[clamp(1.5rem,1rem+2.4vw,3rem)] leading-tight font-semibold text-muted-foreground"
-          >
-            {site.nameMalayalam}
-          </p>
-        </div>
-
-        <p className="prose-serif max-w-[36ch] text-xl text-foreground/85 sm:text-[1.375rem]">
-          A family homestay in Kattoor, Alappuzha. Air-conditioned rooms, a
-          terrace for slow evenings, and the Arabian Sea at the end of the lane.
-        </p>
-
-        <div className="flex flex-wrap gap-3">
-          <Button size="lg" nativeButton={false} render={<a href="#enquire" />}>
-            Ask about your dates
-          </Button>
-          <Button size="lg" variant="outline" nativeButton={false} render={<a href="#rooms" />}>
-            See the rooms
-          </Button>
-        </div>
-
-        <p className="flex items-center gap-2 text-muted-foreground">
-          <MapPinIcon aria-hidden="true" className="size-4 shrink-0" />
-          {site.address.line1}, {site.address.line2}
-        </p>
-      </div>
-
-      <div className="relative lg:col-span-5">
+      <div className="relative h-[54svh] min-h-80 lg:absolute lg:inset-y-0 lg:left-0 lg:-z-10 lg:h-auto lg:w-[78%]">
         <Image
           src={photos.heroBeach}
           alt="A quiet Kerala beach lined with coconut palms, the tide running up the sand"
+          fill
           preload
+          fetchPriority="high"
           placeholder="blur"
-          sizes="(min-width: 1280px) 500px, (min-width: 1024px) 40vw, 100vw"
-          className="aspect-[4/5] w-full object-cover max-lg:max-h-[70svh]"
+          sizes="(min-width: 1024px) 78vw, 100vw"
+          className="object-cover object-[0%_30%] lg:object-[50%_4%]"
         />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-background to-transparent lg:inset-0 lg:h-auto lg:bg-linear-to-l lg:via-background/60 lg:via-25% lg:to-55%"
+        />
+        <div aria-hidden="true" className="hero-mist absolute inset-0 bg-background" />
+      </div>
+
+      <div className="relative mx-auto -mt-16 w-full max-w-7xl px-5 pb-20 sm:px-8 lg:mt-0 lg:grid lg:grid-cols-12 lg:gap-12 lg:pt-[calc(4rem+clamp(2.5rem,9svh,6.5rem))] lg:pb-0">
+        <div className="lg:col-span-6 lg:col-start-7">
+          <h1
+            id="hero-title"
+            className="font-display max-w-[14ch] [--display-weight:520] text-[clamp(2.75rem,1.9rem+3.4vw,5rem)] text-balance"
+          >
+            Wake up where the palms meet the sea
+          </h1>
+
+          <p className="prose-serif mt-6 max-w-[34ch] text-lg text-foreground/90 sm:text-xl">
+            Salt breeze in the morning, coconut shade by noon. A family homestay
+            on Kerala&rsquo;s quiet Marari coast.
+          </p>
+
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <Button size="lg" nativeButton={false} render={<a href="#enquire" />}>
+              Ask about your dates
+            </Button>
+            <a
+              href="#rooms"
+              className="rounded-sm py-2 text-lg font-medium underline decoration-foreground/35 decoration-1 underline-offset-[6px] outline-none hover:decoration-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+              See the rooms
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   )
