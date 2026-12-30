@@ -1,8 +1,8 @@
 # Marari Rose Paradise: site blueprint
 
-A snapshot of the demo site as it stands on 30 Dec 2026, so changes can be planned against it. Refer to parts by their ID (G1 to G3, S1 to S9, and P1 to P7 for planned sections) when asking for a change.
+A snapshot of the site as it stands on 30 Dec 2026, so changes can be planned against it. Refer to parts by their ID (G1 to G3, S1 to S9, and P1 to P7 for planned sections) when asking for a change.
 
-**Working on a section:** each section is customised in its own chat session. Start a session by reading this file and the section's entry. Change only that section, then update its entry here so the next session sees the current state.
+**Working on a section:** read this file and the section's entry first. Change only that section, then update its entry here so it stays current.
 
 ---
 
@@ -10,7 +10,7 @@ A snapshot of the demo site as it stands on 30 Dec 2026, so changes can be plann
 
 | | |
 |---|---|
-| Purpose | A demo to pitch to the owner of Marari Rose Paradise Homestay, Kattoor, Alappuzha |
+| Purpose | Website for Marari Rose Paradise Homestay, Kattoor, Alappuzha |
 | Shape | One long page, no other routes |
 | Main action | Guests send an enquiry over WhatsApp with dates, guests and room filled in |
 | Backend | No database. The server makes one call per page view, to Google for the reviews (S9). Nothing is stored |
@@ -245,7 +245,7 @@ By road             Just off NH 66 between Alappuzha and Cherthala ...
 ```
 
 - **Get directions** opens Google Maps directions to the pin (9.5706202, 76.3059803).
-- **Open in Google Maps** opens the listing link you gave me.
+- **Open in Google Maps** opens the homestay's Google Maps listing.
 - The map is a hand-drawn SVG, not an embedded Google map. Its labels have a halo so the road never cuts through them. The user tried an embedded Google map and turned it down for its looks (2026-12-30).
 - Data: `gettingHere` in `src/lib/site.ts`.
 
@@ -458,7 +458,6 @@ src/
 - **Favicon:** still the Next.js default. There's no social sharing image either.
 - **Reviews:** S9 shows labelled sample reviews until an API key is added. Check with the owner that they're happy to show them.
 - **Search:** no structured data (schema.org `LodgingBusiness`), sitemap or robots file.
-- **README:** still the create-next-app boilerplate.
 
 ---
 
