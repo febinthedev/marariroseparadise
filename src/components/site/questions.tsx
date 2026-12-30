@@ -26,10 +26,17 @@ export function Questions() {
               className="font-semibold text-foreground underline underline-offset-4"
             >
               Message us on WhatsApp
-            </a>{" "}
-            or call{" "}
+            </a>
+            , call{" "}
             <a href={site.phoneHref} className="font-semibold whitespace-nowrap underline underline-offset-4">
               {site.phoneDisplay}
+            </a>{" "}
+            or email{" "}
+            <a
+              href={`mailto:${site.email}`}
+              className="font-semibold whitespace-nowrap underline underline-offset-4"
+            >
+              {site.email}
             </a>
             .
           </p>

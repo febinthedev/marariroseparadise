@@ -52,7 +52,7 @@ The page is assembled in `src/app/page.tsx`, wrapped in `EnquiryProvider` so the
 - A mostly solid bar at every scroll position, the top of the page included: 88% sea mist, or 88% palm over the palm bands and footer, blurred. Over those it takes the `dark` class, so its text turns light. The user tried a transparent header and turned it down (2026-12-30).
 - **WhatsApp us** is an outline button, so the hero has only one paddy button.
 - Wordmark links to the top of the page.
-- Nav links show from 1024 px. Below that, a menu button opens a side sheet with the same links in large type, plus **WhatsApp us** and **Call +91 89434 15172** buttons.
+- Nav links show from 1024 px. Below that, a menu button opens a side sheet with the same links in large type, plus **WhatsApp us** and **Call +91 96456 95904** buttons.
 - The **WhatsApp us** button shows from 640 px. On phones, the action bar (G3) takes its place.
 - The nav has no link to S4 (Staying with us) or S6 (enquiry form). The hero button and the WhatsApp button cover the form.
 - Components: `Button`, `Sheet`, `Separator`.
@@ -183,7 +183,7 @@ Anything else? [                ]                  [ Send on WhatsApp ]
 - Guests: adults 1 to 8, children 0 to 6.
 - Room: single choice. The default is "Not sure yet".
 - The message preview updates as the guest types. On desktop it stays in view while the form scrolls.
-- **Send on WhatsApp** with no dates chosen shows: "Choose check-in and check-out dates so we can check what's free." With dates, it opens `wa.me/918943415172` in a new tab with the message filled in.
+- **Send on WhatsApp** with no dates chosen shows: "Choose check-in and check-out dates so we can check what's free." With dates, it opens `wa.me/919645695904` in a new tab with the message filled in.
 - Message template:
 
   ```
@@ -224,7 +224,7 @@ By road             Just off NH 66 between Alappuzha and Cherthala ...
 ```
 Questions                          ▸ What time is check-in and check-out?
 Anything else, just ask.           ▸ Can we swim at Kattoor Beach?
-Message us on WhatsApp or call ... ▸ Do you serve food?
+WhatsApp, call or email.           ▸ Do you serve food?
                                    ▸ Is there parking?
                                    ▸ When is the best time to visit?
                                    ▸ Can you help with houseboats and taxis?
@@ -237,8 +237,9 @@ Message us on WhatsApp or call ... ▸ Do you serve food?
 
 ```
 Marari Rose Paradise (large)          Korthussery Junction        (wa) WhatsApp
-                                      Kattoor, Alappuzha          (ph) +91 89434 15172
-                                      Kerala, India
+                                      Kattoor, Alappuzha          (ph) +91 96456 95904
+                                      Kerala, India               (ph) +91 62386 93372
+                                                                  (em) mararirose@gmail.com
 Rooms  Places nearby  Find us  Questions
 ───────────────────────────────────────────────
 Photos for this preview from Unsplash, by <photographer names>.
@@ -339,9 +340,14 @@ The first two palettes (hibiscus pink, then a nine-colour green-and-sea set) wer
 
 ## 6. Facts register
 
+### Supplied by the user (30 Dec 2026)
+
+- Phones: +91 96456 95904 (main, used wherever one number shows) and +91 62386 93372 (footer only)
+- Email: mararirose@gmail.com (footer and S8)
+
 ### From public listings
 
-- Name, phone (+91 89434 15172), address (Korthussery Junction, Kattoor, Alappuzha), map pin
+- Name, address (Korthussery Junction, Kattoor, Alappuzha), map pin
 - 200 m to Kattoor Beach
 - Family rooms with air-conditioning, private bathrooms and Wi-Fi. Some have a balcony or terrace
 - Shared terrace, free parking
@@ -359,6 +365,7 @@ Each is marked `CONFIRM` in the code.
 | Home-cooked breakfast and dinner on request | `faqs`, S4 |
 | Booking houseboats, shikaras and taxis | `faqs`, S4 |
 | Airport pickup | `gettingHere` |
+| WhatsApp is on the first number, +91 96456 95904 | `site.whatsappNumber` |
 
 ### Approximate
 

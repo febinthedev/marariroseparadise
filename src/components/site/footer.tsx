@@ -1,4 +1,4 @@
-import { PhoneIcon } from "lucide-react"
+import { MailIcon, PhoneIcon } from "lucide-react"
 
 import { WhatsAppIcon } from "@/components/icons/whatsapp"
 import { navLinks, photoCredits, site, whatsappLink } from "@/lib/site"
@@ -39,6 +39,24 @@ export function SiteFooter() {
               >
                 <PhoneIcon aria-hidden="true" className="size-5" />
                 {site.phoneDisplay}
+              </a>
+            </li>
+            <li>
+              <a
+                href={site.phone2Href}
+                className="inline-flex items-center gap-2 tabular-nums underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none"
+              >
+                <PhoneIcon aria-hidden="true" className="size-5" />
+                {site.phone2Display}
+              </a>
+            </li>
+            <li>
+              <a
+                href={`mailto:${site.email}`}
+                className="inline-flex items-center gap-2 underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none"
+              >
+                <MailIcon aria-hidden="true" className="size-5" />
+                {site.email}
               </a>
             </li>
           </ul>

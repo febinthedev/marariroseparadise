@@ -2,7 +2,9 @@
  * Everything the page says about the homestay lives here, so the owner's
  * corrections are a one-file change.
  *
- * Sourced from public listings (Dec 2026): name, phone, Kattoor address,
+ * Phone numbers and email: supplied 30 Dec 2026.
+ *
+ * Sourced from public listings (Dec 2026): name, Kattoor address,
  * map pin, 200 m to Kattoor Beach, AC family rooms, private bathrooms,
  * Wi-Fi, terrace, free parking, check-in 12 pm / check-out 11 am,
  * rates around ₹1,470 a night.
@@ -13,9 +15,13 @@
 export const site = {
   name: "Marari Rose Paradise",
   kind: "Homestay",
-  phoneDisplay: "+91 89434 15172",
-  phoneHref: "tel:+918943415172",
-  whatsappNumber: "918943415172",
+  phoneDisplay: "+91 96456 95904",
+  phoneHref: "tel:+919645695904",
+  phone2Display: "+91 62386 93372",
+  phone2Href: "tel:+916238693372",
+  // CONFIRM: which of the two numbers is on WhatsApp. Assumed to be the first.
+  whatsappNumber: "919645695904",
+  email: "mararirose@gmail.com",
   address: {
     line1: "Korthussery Junction",
     line2: "Kattoor, Alappuzha",
