@@ -1,6 +1,6 @@
 # Marari Rose Paradise: site blueprint
 
-A snapshot of the demo site as it stands on 30 Dec 2026, so changes can be planned against it. Refer to parts by their ID (G1 to G3, S1 to S8, and P1 to P7 for planned sections) when asking for a change.
+A snapshot of the demo site as it stands on 30 Dec 2026, so changes can be planned against it. Refer to parts by their ID (G1 to G3, S1 to S9, and P1 to P7 for planned sections) when asking for a change.
 
 **Working on a section:** each section is customised in its own chat session. Start a session by reading this file and the section's entry. Change only that section, then update its entry here so the next session sees the current state.
 
@@ -13,16 +13,16 @@ A snapshot of the demo site as it stands on 30 Dec 2026, so changes can be plann
 | Purpose | A demo to pitch to the owner of Marari Rose Paradise Homestay, Kattoor, Alappuzha |
 | Shape | One long page, no other routes |
 | Main action | Guests send an enquiry over WhatsApp with dates, guests and room filled in |
-| Backend | None. Nothing is stored or sent by the site itself |
+| Backend | No database. The server makes one call per page view, to Google for the reviews (S9). Nothing is stored |
 | Stack | Next.js 16.5.3 (App Router, Cache Components and Partial Prefetching on), React 19.3, Tailwind CSS v4, shadcn/ui `base-nova` style on Base UI, lucide icons, react-day-picker 10, date-fns 4 |
-| Build | Prerendered as a fully static page (`next build` passes) |
+| Build | Prerendered, except the reviews (S9), which stream in on each visit (`next build` passes). Needs a host that runs Next.js on a server, not a static export |
 | Run | `npm run dev`, then open http://localhost:3000 |
 
 ---
 
 ## 2. Page map
 
-In scroll order. IDs are fixed names, not positions: S3 (Rooms) sits above S2 (Places nearby) since 2026-12-30. S5 (Around Marari) was merged into S2 the same day, so its ID is retired. "Band" is the background colour of the section.
+In scroll order. IDs are fixed names, not positions: S3 (Rooms) sits above S2 (Places nearby) since 2026-12-30. S5 (Around Marari) was merged into S2 the same day, so its ID is retired. S9 (Reviews) was planned as P3. "Band" is the background colour of the section.
 
 | ID | Part | Anchor | Band | File |
 |---|---|---|---|---|
@@ -31,6 +31,7 @@ In scroll order. IDs are fixed names, not positions: S3 (Rooms) sits above S2 (P
 | S3 | Rooms | `#rooms` | Deeper mist (12% palm mixed in) | `src/components/site/rooms.tsx` |
 | S2 | Places nearby | `#places` | Palm (deep green band) | `src/components/site/places.tsx` |
 | S4 | Staying with us | none | Sea mist | `src/components/site/staying.tsx` |
+| S9 | Reviews | `#reviews` | Deeper mist, same as S3 | `src/components/site/reviews.tsx` |
 | S6 | Ask about your dates | `#enquire` | Palm (deep green band) | `src/components/site/enquire.tsx`, `enquiry-form.tsx` |
 | S7 | Find us | `#find-us` | Sea mist | `src/components/site/find-us.tsx` |
 | S8 | Questions | `#questions` | Sea mist, rule on top | `src/components/site/questions.tsx` |
@@ -54,7 +55,7 @@ The page is assembled in `src/app/page.tsx`, wrapped in `EnquiryProvider` so the
 - Wordmark links to the top of the page.
 - Nav links show from 1024 px. Below that, a menu button opens a side sheet with the same links in large type, plus **WhatsApp us** and **Call +91 96456 95904** buttons.
 - The **WhatsApp us** button shows from 640 px. On phones, the action bar (G3) takes its place.
-- The nav has no link to S4 (Staying with us) or S6 (enquiry form). The hero button and the WhatsApp button cover the form.
+- The nav has no link to S4 (Staying with us), S9 (Reviews) or S6 (enquiry form). The hero button and the WhatsApp button cover the form.
 - Components: `Button`, `Sheet`, `Separator`.
 
 ### S1 Hero
@@ -62,21 +63,22 @@ The page is assembled in `src/app/page.tsx`, wrapped in `EnquiryProvider` so the
 ```
 +----------------------------------------------------------------+
 | (header, 88% solid, over the top of the photo)                 |
-| Beach photo, 78% wide      . . fades . .  Wake up where        |
-| palms on the left          . . into  . .  the palms            |
-|                            . . mist  . .  meet the sea         |
-|                                           Salt breeze in ...   |
-| sand and tide              . . . . . .    [Ask]  See the rooms |
+| Wake up where                                                  |
+| the palms                    (open sky)              palms     |
+| meet the sea                                     palms palms   |
+| Salt breeze in ...                             palms palms     |
+| [Ask]  See the rooms       surf     sand      rocks palms      |
 +----------------------------------------------------------------+
+  Photo runs edge to edge; light mist on the left behind the text
 ```
 
-- The idea: calm, like early morning on the beach. The photo dissolves into the sea mist page colour where the copy sits.
+- The idea: calm, like early morning on the beach. The photo runs edge to edge, with a light sea mist wash on the left behind the copy.
 - Headline: "Wake up where the palms meet the sea".
 - Copy: "Salt breeze in the morning, coconut shade by noon. A family homestay on Kerala's quiet Marari coast."
 - Decided with the user (2026-12-29): elegant and peaceful, light type. Sell the feeling of the sea and greenery, with no "200 metres" fact here. English only, because most guests are foreigners.
 - Actions: **Ask about your dates** (button) goes to S6. **See the rooms** (underlined link) goes to S3.
 - Motion: one layer of mist lifts off the photo over 2.6 s on page load. Off with reduced motion.
-- Photo: `hero-beach.jpg`, a palm-lined beach. It's a stock photo, not Kattoor. A replacement needs palms or detail on the left and open sky on the right.
+- Photo: `hero-beach.jpg`, chosen by the user (2026-12-30). A palm-lined beach from above at Varkala, not Kattoor. The file is the top 57% of the original, which keeps a large "Varkala Police" sign and the closest people out of view. A replacement needs open sky or sea on the left and detail on the right.
 - Desktop (from 1024 px): fills the screen, between 640 and 1056 px tall.
 - Phones and tablets: the photo takes the top 54% of the screen and fades out at its foot, with the headline overlapping the fade.
 
@@ -161,6 +163,34 @@ Staying with us                                          [ meals photo 3:4 ]
 
 - Photo caption: "Appam with curries, the classic Kerala breakfast."
 - The list is kept inside the component, not in `site.ts`.
+
+### S9 Reviews
+
+Added at the user's request (2026-12-30). Sits between S4 and S6.
+
+```
+What guests say
+
+4.6  (large)                 ──────────────────────────────
+***** (stars)                (photo) Author name
+37 ratings on Google Maps            ***** 2 months ago
+[Read all reviews]           Review text, up to six lines ...
+Stayed with us? Write ...    Read on Google Maps   Report
+note on order                ────────────────────────────── (up to 5)
+```
+
+(The numbers above are only an example.)
+
+- Live from Google's Places API (New): rating, number of ratings and up to five reviews. Five is Google's limit, and Google picks them and their order.
+- **Needs a key:** `GOOGLE_PLACES_API_KEY` in `.env.local` and in the host's settings. It stays on the server. As of 2026-12-30 no key is set, so the live call to Google is untested; the layout was checked with dummy data.
+- **Demo samples:** with no key set, it shows five invented reviews and a sample rating, at the user's request (2026-12-30). They're labelled as samples in the side note, under the rating and on each review, and never credited to Google. Keep the labels. They live in `src/lib/sample-reviews.ts`: delete it when live reviews are on.
+- With a key set but no reviews, or an error at Google, it shows one line and a **Read all reviews** button to the listing, never the samples. Errors go to the server log.
+- Cost: every page view, bots included, is one Place Details Enterprise + Atmosphere call. 1,000 a month are free, then $25 per 1,000 (Google's price list, Dec 2026). Set a daily quota in Google Cloud.
+- Google's rules, which limit what can change here: don't cache or store reviews (no `"use cache"`, and author photos skip the image optimizer), credit each author with a link, link each review to Google Maps, keep "Google Maps" in its own type style and #1F1F1F, and say how reviews are ordered. The on-page note says none are left out, so don't filter them.
+- Reviews in other languages are shown in English and marked "Translated by Google".
+- Stars are palm, not paddy, which is unreadable on light bands.
+- On desktop the rating stays in view while the reviews scroll. No other motion.
+- Data: `src/lib/google-reviews.ts`; the place ID is `googlePlaceId` in `src/lib/site.ts`, worked out from the listing link.
 
 ### S6 Ask about your dates (enquiry form)
 
@@ -273,7 +303,7 @@ Three colours, used by the 60-30-10 rule. Every other shade (muted text, borders
 
 | Share | Name | Hex | Token | Job |
 |---|---|---|---|---|
-| 60% | Sea mist | `#E6F2F1` | `--mist` → `background` | The calm of the sea. Background of every light section except S3, the header, the phone bar, popovers, and the sea on the map. Text colour on palm bands |
+| 60% | Sea mist | `#E6F2F1` | `--mist` → `background` | The calm of the sea. Background of every light section except S3 and S9, the header, the phone bar, popovers, and the sea on the map. Text colour on palm bands |
 | 30% | Palm | `#123F31` | `--palm` → `foreground` | Kerala greenery. All text and headings on light sections, the S2 and S6 bands, the footer |
 | 10% | Paddy | `#A6D464` | `--paddy` → `primary` | Freshness. Only what you act on or look for: every filled button, the S2 distance labels, the map pin, selected dates, the focus ring on palm bands |
 
@@ -373,7 +403,7 @@ S2 distances were measured with OpenStreetMap routing from the map pin (30 Dec 2
 
 ### Not on the site
 
-Guest reviews, live availability, online payment, house rules beyond check-in times, and any Malayalam (removed 2026-12-29: most guests are foreigners).
+Live availability, online payment, house rules beyond check-in times, and any Malayalam (removed 2026-12-29: most guests are foreigners).
 
 ---
 
@@ -383,7 +413,7 @@ All photos are free under the Unsplash License and stored in `src/assets/photos/
 
 | File | Used in | Shows | Photographer | Note |
 |---|---|---|---|---|
-| `hero-beach.jpg` | S1 | Palm-lined beach | Roshan Chakkeeri | |
+| `hero-beach.jpg` | S1 | Varkala beach from above | "Clickbyrv" (from the file's metadata) | Supplied by the user. Source and licence not confirmed, so not yet in the footer credits |
 | `place-kattoor-beach.jpg` | S2 | Sunset over the sea | Harish Krishna | Tagged Mararikulam on Unsplash |
 | `room-family.jpg` | S3 | Bedroom (render) | Spacejoy | Reads as the real room: replace |
 | `room-double.jpg` | S3 | Bedroom with AC unit (render) | Thufeil M | Reads as the real room: replace |
@@ -413,6 +443,8 @@ src/
       enquiry-form.tsx     Form, message builder, WhatsApp hand-off
     ui/                shadcn components (resized as noted in section 5)
   lib/
+    google-reviews.ts  Live rating and reviews from Google (server only)
+    sample-reviews.ts  Invented reviews for the demo, used when no key is set
     site.ts            All facts and copy lists: contact, rooms, places, FAQ, credits
     photos.ts          Photo imports
     utils.ts           cn() helper
@@ -424,7 +456,7 @@ src/
 
 - **Photos:** the two that read as the property itself (both rooms) are stock.
 - **Favicon:** still the Next.js default. There's no social sharing image either.
-- **Reviews:** none, by choice. Real Google reviews could go in with the owner's agreement.
+- **Reviews:** S9 shows labelled sample reviews until an API key is added. Check with the owner that they're happy to show them.
 - **Search:** no structured data (schema.org `LodgingBusiness`), sitemap or robots file.
 - **README:** still the create-next-app boilerplate.
 
@@ -432,13 +464,12 @@ src/
 
 ## 10. Planned sections (not built yet)
 
-These came out of reviewing what a homestay site needs (29 Dec 2026). As of that date the owner hasn't supplied any of the content they need. If one is built before then, it uses clearly marked placeholders, never invented facts or reviews.
+These came out of reviewing what a homestay site needs (29 Dec 2026). P3 (Guest reviews) is now built as S9. As of that date the owner hasn't supplied any of the content they need. If one is built before then, it uses clearly marked placeholders, never invented facts or reviews.
 
 | ID | Section | Priority | What it needs from the owner |
 |---|---|---|---|
 | P1 | Meet your host | Must have | Host names, a photo, a few lines about the family, languages spoken |
 | P2 | Photo gallery: outside, garden, terrace, bathrooms, shared spaces | Must have | Real photos (stock would mislead) |
-| P3 | Guest reviews | Must have | Real reviews and permission to show them, or a link to Google reviews |
 | P4 | House rules and policies: check-in and out, ID, Form C for foreign guests, cancellation, payment, children, smoking and alcohol, quiet hours, who's welcome | Must have | Their actual policies |
 | P5 | Experiences the host arranges: canoe trip, cooking lesson, fishing, Ayurveda | Worth adding | Which experiences they offer, and prices |
 | P6 | Seasons and offers: monsoon rates, long stays, festivals | Worth adding | Any offers they run |
@@ -462,7 +493,7 @@ Skipped on purpose: online payment, live availability calendar, blog, newsletter
 5. P2 Gallery
 6. S4 Staying with us and food
 7. P5 Experiences
-8. P3 Reviews
+8. S9 Reviews
 9. P4 Rules and policies
 10. S6 Enquiry form
 11. S7 Find us

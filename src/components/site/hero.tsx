@@ -4,9 +4,9 @@ import { Button } from "@/components/ui/button"
 import { photos } from "@/lib/photos"
 
 /*
-  Morning on the beach. The photo runs up behind the header, and dissolves into
-  the page colour where the copy sits: to the right on desktop, at its foot
-  below that. On load, one layer of mist lifts (.hero-mist in globals.css).
+  Morning on the beach. The photo runs edge to edge and up behind the header. On
+  desktop the copy sits in the open sky and sea on the left, under a light mist;
+  below that the photo dissolves into the page at its foot, where the copy starts. On load, one layer of mist lifts (.hero-mist in globals.css).
 */
 export function Hero() {
   return (
@@ -15,26 +15,26 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate -mt-16 overflow-hidden lg:h-svh lg:max-h-[66rem] lg:min-h-[40rem]"
     >
-      <div className="relative h-[54svh] min-h-80 lg:absolute lg:inset-y-0 lg:left-0 lg:-z-10 lg:h-auto lg:w-[78%]">
+      <div className="relative h-[54svh] min-h-80 lg:absolute lg:inset-0 lg:-z-10 lg:h-auto">
         <Image
           src={photos.heroBeach}
-          alt="A quiet Kerala beach lined with coconut palms, the tide running up the sand"
+          alt="A Kerala beach seen from above on a hazy morning, coconut palms along the sand and a calm green sea"
           fill
           preload
           fetchPriority="high"
           placeholder="blur"
-          sizes="(min-width: 1024px) 78vw, 100vw"
-          className="object-cover object-[0%_30%] lg:object-[50%_4%]"
+          sizes="100vw"
+          className="object-cover object-[72%_100%] lg:object-top"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-background to-transparent lg:inset-0 lg:h-auto lg:bg-linear-to-l lg:via-background/60 lg:via-25% lg:to-55%"
+          className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-background to-transparent lg:inset-0 lg:h-auto lg:bg-linear-to-r lg:from-background/75 lg:via-background/45 lg:via-35% lg:to-65%"
         />
         <div aria-hidden="true" className="hero-mist absolute inset-0 bg-background" />
       </div>
 
       <div className="relative mx-auto -mt-16 w-full max-w-7xl px-5 pb-20 sm:px-8 lg:mt-0 lg:grid lg:grid-cols-12 lg:gap-12 lg:pt-[calc(4rem+clamp(2.5rem,9svh,6.5rem))] lg:pb-0">
-        <div className="lg:col-span-6 lg:col-start-7">
+        <div className="lg:col-span-6">
           <h1
             id="hero-title"
             className="font-display max-w-[14ch] [--display-weight:520] text-[clamp(2.75rem,1.9rem+3.4vw,5rem)] text-balance"

@@ -30,6 +30,8 @@ export const site = {
   coordinates: { lat: 9.5706202, lng: 76.3059803 },
   mapsUrl:
     "https://www.google.com/maps/place/Marari+Rose+Paradise+Homestay/@9.5706202,76.3034054,17z/data=!4m9!3m8!1s0x3b0887007e0ab9ed:0x39335fa5fc694bd4!5m2!4m1!1i2!8m2!3d9.5706202!4d76.3059803!16s%2Fg%2F11xz117whw",
+  // Worked out from the listing ID in mapsUrl (0x3b08...:0x3933...). Used to fetch reviews.
+  googlePlaceId: "ChIJ7bkKfgCHCDsR1Etp_KVfMzk",
   directionsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=9.5706202,76.3059803",
   checkIn: "12 pm",
@@ -177,7 +179,6 @@ export const faqs = [
 ] as const
 
 export const photoCredits = [
-  "Roshan Chakkeeri",
   "Harish Krishna",
   "Spacejoy",
   "Thufeil M",

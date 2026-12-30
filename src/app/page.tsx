@@ -7,6 +7,7 @@ import { Hero } from "@/components/site/hero"
 import { MobileBar } from "@/components/site/mobile-bar"
 import { Places } from "@/components/site/places"
 import { Questions } from "@/components/site/questions"
+import { Reviews } from "@/components/site/reviews"
 import { Rooms } from "@/components/site/rooms"
 import { Staying } from "@/components/site/staying"
 
@@ -19,6 +20,7 @@ export default function Home() {
         <Rooms />
         <Places />
         <Staying />
+        <Reviews />
         <Enquire />
         <FindUs />
         <Questions />
