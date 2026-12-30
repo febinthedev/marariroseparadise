@@ -11,7 +11,7 @@ import {
 import { AskAboutRoomButton } from "@/components/site/enquiry-context"
 import { cn } from "@/lib/utils"
 import { roomPhotos } from "@/lib/photos"
-import { rooms, site } from "@/lib/site"
+import { rooms } from "@/lib/site"
 
 const featureIcons: Record<string, LucideIcon> = {
   "Air-conditioning": AirVentIcon,
@@ -28,18 +28,12 @@ export function Rooms() {
       aria-labelledby="rooms-title"
       className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28"
     >
-      <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-        <h2
-          id="rooms-title"
-          className="font-display text-[clamp(2.5rem,1.9rem+2.6vw,4.25rem)] lg:col-span-6"
-        >
-          Rooms
-        </h2>
-        <p className="prose-serif max-w-[46ch] text-lg sm:text-xl lg:col-span-6 lg:col-start-7">
-          Rates start from {site.rateFrom} a night and change with the season.
-          Send us your dates and we&apos;ll reply with the exact price.
-        </p>
-      </div>
+      <h2
+        id="rooms-title"
+        className="font-display text-[clamp(2.5rem,1.9rem+2.6vw,4.25rem)]"
+      >
+        Rooms
+      </h2>
 
       <div className="mt-14 flex flex-col gap-20 lg:mt-20 lg:gap-28">
         {rooms.map((room, index) => {
@@ -71,6 +65,12 @@ export function Rooms() {
                     {room.name}
                   </h3>
                   <p className="text-lg font-semibold text-muted-foreground">{room.sleeps}</p>
+                  <p className="mt-2 text-lg text-muted-foreground">
+                    <span className="text-3xl font-semibold text-foreground tabular-nums">
+                      {room.price}
+                    </span>{" "}
+                    a night
+                  </p>
                 </div>
                 <p className="prose-serif text-lg text-foreground/85">{room.summary}</p>
                 <ul className="flex flex-col border-t border-border">

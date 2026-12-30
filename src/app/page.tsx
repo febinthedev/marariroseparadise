@@ -17,8 +17,8 @@ export default function Home() {
       <SiteHeader />
       <main id="main">
         <Hero />
-        <Walk />
         <Rooms />
+        <Walk />
         <Staying />
         <Around />
         <Enquire />

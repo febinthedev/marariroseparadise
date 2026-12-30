@@ -24,15 +24,15 @@ None of this work is committed yet. Git has only the "Initial commit from Create
 
 ## 2. Page map
 
-In scroll order. "Band" is the background colour of the section.
+In scroll order. IDs are fixed names, not positions: S3 (Rooms) sits above S2 (the walk) since 2026-12-30. "Band" is the background colour of the section.
 
 | ID | Part | Anchor | Band | File |
 |---|---|---|---|---|
 | G1 | Header (sticky) | | Mostly solid, takes the colour of the section beneath | `src/components/site/header.tsx` |
 | S1 | Hero | `#top` | Sea mist | `src/components/site/hero.tsx` |
-| S2 | The walk to the sea | `#walk` | Palm (deep green band) | `src/components/site/walk.tsx` |
 | S3 | Rooms | `#rooms` | Sea mist | `src/components/site/rooms.tsx` |
-| S4 | Staying with us | none | Sea mist, rule on top | `src/components/site/staying.tsx` |
+| S2 | The walk to the sea | `#walk` | Palm (deep green band) | `src/components/site/walk.tsx` |
+| S4 | Staying with us | none | Sea mist | `src/components/site/staying.tsx` |
 | S5 | Around Marari | `#around` | Sea mist, rule on top | `src/components/site/around.tsx` |
 | S6 | Ask about your dates | `#enquire` | Palm (deep green band) | `src/components/site/enquire.tsx`, `enquiry-form.tsx` |
 | S7 | Find us | `#find-us` | Sea mist | `src/components/site/find-us.tsx` |
@@ -110,11 +110,14 @@ From our gate to Kattoor Beach is 200 metres, about three minutes on foot. ...
 
 ### S3 Rooms
 
+Sits directly below the hero, above S2 (moved at the user's request, 2026-12-30).
+
 ```
-Rooms                                   Rates start from ₹1,500 a night ...
+Rooms
 
 [ room photo 3:2, 7 cols ]      Family room          (layout flips for the 2nd room)
                                 Sleeps 4
+                                ₹2,000 a night
                                 summary
                                 ─ Air-conditioning
                                 ─ Private bathroom
@@ -128,9 +131,9 @@ Rooms                                   Rates start from ₹1,500 a night ...
 | Family room | 4 | Air-conditioning, private bathroom, free Wi-Fi, room for a spare mattress | `room-family.jpg` |
 | Balcony room | 2 | Air-conditioning, private bathroom, free Wi-Fi, private balcony | `room-double.jpg` |
 
-- Intro: "Rates start from ₹1,500 a night and change with the season. Send us your dates and we'll reply with the exact price."
+- No intro text: the "Rates start from" statement was removed at the user's request (2026-12-30).
 - **Ask about the … room** selects that room in the form (S6), scrolls there and focuses the Dates field.
-- There's no price for each room, only the starting rate.
+- Each room shows its own price: Family room ₹2,000 a night, Balcony room ₹1,500 a night. Both are placeholders until the owner confirms (`price` in `rooms`).
 - Data: `rooms` in `src/lib/site.ts`.
 
 ### S4 Staying with us
@@ -365,7 +368,7 @@ Each is marked `CONFIRM` in the code.
 
 | Item | Where |
 |---|---|
-| "From ₹1,500 a night" | `site.rateFrom` |
+| Room prices: Family ₹2,000, Balcony ₹1,500 a night | `rooms` |
 | Room names, "Sleeps 4" and "Sleeps 2", spare mattress, balcony room | `rooms` |
 | Home-cooked breakfast and dinner on request | `faqs`, S4 |
 | Booking houseboats, shikaras and taxis | `faqs`, S4 |
@@ -378,7 +381,7 @@ All distances in S5 and S7 are estimated from map coordinates and labelled "abou
 
 ### Not on the site
 
-Guest reviews, a price for each room, live availability, online payment, house rules beyond check-in times, and any Malayalam (removed 2026-12-29: most guests are foreigners).
+Guest reviews, live availability, online payment, house rules beyond check-in times, and any Malayalam (removed 2026-12-29: most guests are foreigners).
 
 ---
 
@@ -455,7 +458,7 @@ Existing sections that need more:
 
 | ID | Gap |
 |---|---|
-| S3 Rooms | No price per room, bed types or bathroom photos |
+| S3 Rooms | Real prices (current ones are placeholders), bed types or bathroom photos |
 | S4 Staying with us | Food is two lines. It could become its own section |
 
 Skipped on purpose: online payment, live availability calendar, blog, newsletter, Instagram feed, chatbot.
@@ -463,9 +466,9 @@ Skipped on purpose: online payment, live availability calendar, blog, newsletter
 ### Suggested page order
 
 1. S1 Hero
-2. S2 The walk to the sea
-3. P1 Meet your host
-4. S3 Rooms
+2. S3 Rooms
+3. S2 The walk to the sea
+4. P1 Meet your host
 5. P2 Gallery
 6. S4 Staying with us and food
 7. P5 Experiences

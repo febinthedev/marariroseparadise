@@ -28,8 +28,6 @@ export const site = {
     "https://www.google.com/maps/dir/?api=1&destination=9.5706202,76.3059803",
   checkIn: "12 pm",
   checkOut: "11 am",
-  // CONFIRM: listings show about ₹1,470 a night.
-  rateFrom: "₹1,500",
 } as const
 
 export function whatsappLink(message?: string) {
@@ -47,12 +45,14 @@ export const navLinks = [
 
 export type RoomId = "family" | "balcony" | "unsure"
 
-// CONFIRM: room names, sleeping arrangements and the balcony room.
+// CONFIRM: room names, sleeping arrangements, the balcony room and both prices.
+// The prices are placeholders: listings only show about ₹1,470 a night overall.
 export const rooms = [
   {
     id: "family",
     name: "Family room",
     sleeps: "Sleeps 4",
+    price: "₹2,000",
     summary:
       "A big air-conditioned room for two adults and two children, with its own bathroom. Plenty of floor space for suitcases, beach bags and a spare mattress.",
     features: ["Air-conditioning", "Private bathroom", "Free Wi-Fi", "Room for a spare mattress"],
@@ -63,6 +63,7 @@ export const rooms = [
     id: "balcony",
     name: "Balcony room",
     sleeps: "Sleeps 2",
+    price: "₹1,500",
     summary:
       "A double room with a balcony for the evening sea breeze. Good for couples who want a quiet base between the beach and the backwaters.",
     features: ["Air-conditioning", "Private bathroom", "Free Wi-Fi", "Private balcony"],

@@ -23,10 +23,7 @@ const included = [
 
 export function Staying() {
   return (
-    <section
-      aria-labelledby="staying-title"
-      className="border-t border-border"
-    >
+    <section aria-labelledby="staying-title">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:py-28">
         <div className="flex flex-col gap-10 lg:col-span-7">
           <h2
