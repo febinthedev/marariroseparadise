@@ -1,4 +1,3 @@
-import { Around } from "@/components/site/around"
 import { Enquire } from "@/components/site/enquire"
 import { EnquiryProvider } from "@/components/site/enquiry-context"
 import { FindUs } from "@/components/site/find-us"
@@ -6,10 +5,10 @@ import { SiteFooter } from "@/components/site/footer"
 import { SiteHeader } from "@/components/site/header"
 import { Hero } from "@/components/site/hero"
 import { MobileBar } from "@/components/site/mobile-bar"
+import { Places } from "@/components/site/places"
 import { Questions } from "@/components/site/questions"
 import { Rooms } from "@/components/site/rooms"
 import { Staying } from "@/components/site/staying"
-import { Walk } from "@/components/site/walk"
 
 export default function Home() {
   return (
@@ -18,9 +17,8 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Rooms />
-        <Walk />
+        <Places />
         <Staying />
-        <Around />
         <Enquire />
         <FindUs />
         <Questions />

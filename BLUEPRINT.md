@@ -1,8 +1,6 @@
 # Marari Rose Paradise: site blueprint
 
-A snapshot of the demo site as it stands on 29 Dec 2026, so changes can be planned against it. Refer to parts by their ID (G1 to G3, S1 to S8, and P1 to P7 for planned sections) when asking for a change.
-
-None of this work is committed yet. Git has only the "Initial commit from Create Next App".
+A snapshot of the demo site as it stands on 30 Dec 2026, so changes can be planned against it. Refer to parts by their ID (G1 to G3, S1 to S8, and P1 to P7 for planned sections) when asking for a change.
 
 **Working on a section:** each section is customised in its own chat session. Start a session by reading this file and the section's entry. Change only that section, then update its entry here so the next session sees the current state.
 
@@ -24,16 +22,15 @@ None of this work is committed yet. Git has only the "Initial commit from Create
 
 ## 2. Page map
 
-In scroll order. IDs are fixed names, not positions: S3 (Rooms) sits above S2 (the walk) since 2026-12-30. "Band" is the background colour of the section.
+In scroll order. IDs are fixed names, not positions: S3 (Rooms) sits above S2 (Places nearby) since 2026-12-30. S5 (Around Marari) was merged into S2 the same day, so its ID is retired. "Band" is the background colour of the section.
 
 | ID | Part | Anchor | Band | File |
 |---|---|---|---|---|
 | G1 | Header (sticky) | | Mostly solid, takes the colour of the section beneath | `src/components/site/header.tsx` |
 | S1 | Hero | `#top` | Sea mist | `src/components/site/hero.tsx` |
-| S3 | Rooms | `#rooms` | Sea mist | `src/components/site/rooms.tsx` |
-| S2 | The walk to the sea | `#walk` | Palm (deep green band) | `src/components/site/walk.tsx` |
+| S3 | Rooms | `#rooms` | Deeper mist (12% palm mixed in) | `src/components/site/rooms.tsx` |
+| S2 | Places nearby | `#places` | Palm (deep green band) | `src/components/site/places.tsx` |
 | S4 | Staying with us | none | Sea mist | `src/components/site/staying.tsx` |
-| S5 | Around Marari | `#around` | Sea mist, rule on top | `src/components/site/around.tsx` |
 | S6 | Ask about your dates | `#enquire` | Palm (deep green band) | `src/components/site/enquire.tsx`, `enquiry-form.tsx` |
 | S7 | Find us | `#find-us` | Sea mist | `src/components/site/find-us.tsx` |
 | S8 | Questions | `#questions` | Sea mist, rule on top | `src/components/site/questions.tsx` |
@@ -49,7 +46,7 @@ The page is assembled in `src/app/page.tsx`, wrapped in `EnquiryProvider` so the
 ### G1 Header
 
 ```
-[Marari Rose Paradise]      Rooms  The walk  Around Marari  Find us  Questions  [WhatsApp us]
+[Marari Rose Paradise]      Rooms  Places nearby  Find us  Questions  [WhatsApp us]
 ```
 
 - A mostly solid bar at every scroll position, the top of the page included: 88% sea mist, or 88% palm over the palm bands and footer, blurred. Over those it takes the `dark` class, so its text turns light. The user tried a transparent header and turned it down (2026-12-30).
@@ -83,34 +80,42 @@ The page is assembled in `src/app/page.tsx`, wrapped in `EnquiryProvider` so the
 - Desktop (from 1024 px): fills the screen, between 640 and 1056 px tall.
 - Phones and tablets: the photo takes the top 54% of the screen and fades out at its foot, with the headline overlapping the fade.
 
-### S2 The walk to the sea (the main feature)
+### S2 Places nearby
+
+Replaced "The walk to the sea" and absorbed S5 "Around Marari" at the user's request (2026-12-30).
 
 ```
-The walk to the sea
-From our gate to Kattoor Beach is 200 metres, about three minutes on foot. ...
+Places nearby
+The sea on one side, the backwaters on the other. Here's where to go, nearest first.
 
- [home]        [lane, tall]     [boats]        [SEA, tall + wider]
- ●━━━━━━━━━━━━━━●━━━━━━━━━━━━━━━━●━━━━━━━━━━━━━━●   paddy line fills as you scroll (palm band)
- 0 m                                            200 m
- Your room     The coconut lane  The fishing boats  Kattoor Beach
- text          text              text               text
+[ Kattoor Beach ]  [ Marari Beach ]   [ Alappuzha Beach ]
+[ tall photo,   ]  name, km, text     name, km, text
+[ spans 2 rows  ]  [ Backwaters ]     [ Kumarakom ]
+name, 200 m, text  name, km, text     name, km, text
+
+[ Fort Kochi, wide 2:1 photo        ] name, km, text
+Distances are by road and approximate.
 ```
 
-| Stop | Distance label | Text | Photo |
-|---|---|---|---|
-| Your room | 0 m | Leave your shoes on the steps. You won't need them where you're going. | `walk-home.jpg` |
-| The coconut lane | none | A sandy lane heads west under the palms, past the neighbours' gardens. | `walk-lane.jpg` |
-| The fishing boats | none | Kattoor is a fishing village. Come at dawn to watch the boats bring the catch in. | `walk-boats.jpg` |
-| Kattoor Beach | 200 m | A long, quiet beach where the sun sets straight into the Arabian Sea. | `walk-sea.jpg` |
+| Place | Distance | Photo |
+|---|---|---|
+| Kattoor Beach | 200 m, on foot | `place-kattoor-beach.jpg` |
+| Marari Beach | about 4 km | `place-marari-beach.jpg` |
+| Alappuzha Beach | about 9 km | `place-alappuzha-beach.jpg` |
+| Alappuzha backwaters | about 11 km | `place-backwaters.jpg` |
+| Kumarakom Bird Sanctuary | about 28 km | `place-kumarakom.jpg` |
+| Fort Kochi | about 47 km | `place-fort-kochi.jpg` |
 
-- Only the two ends carry distances, because 0 m and 200 m are the only real figures.
-- Desktop: a four-column grid. The photos stand on the line, and the last column is wider.
-- Phones: a vertical line down the left, with the stops stacked beside it.
-- The list stays a real `<ol>`. The line is drawn with CSS pseudo-elements (`.walk-track` in `globals.css`).
+- The layout carries the distance: the walkable beach stands tall, the drives fill the block beside it, the day trip runs wide along the bottom.
+- The first and last entries in `places` get the tall and wide layouts. The desktop grid is built for six places.
+- Tablets (640 to 1023 px): two columns of 4:5 photos. Phones: one column.
+- No motion. Data: `places` in `src/lib/site.ts`; photos: `placePhotos` in `src/lib/photos.ts`.
 
 ### S3 Rooms
 
 Sits directly below the hero, above S2 (moved at the user's request, 2026-12-30).
+
+Its background is one shade deeper than the hero (`bg-secondary`), because the hero fades into sea mist and on phones the two read as one section (2026-12-30). The hairlines inside are deepened to match.
 
 ```
 Rooms
@@ -156,26 +161,6 @@ Staying with us                                          [ meals photo 3:4 ]
 
 - Photo caption: "Appam with curries, the classic Kerala breakfast."
 - The list is kept inside the component, not in `site.ts`.
-
-### S5 Around Marari
-
-```
-Around Marari                           Kattoor sits on the coast between ...
-
-[ Marari Beach ]   [ Backwaters houseboat ]   [ Fishermen in canoe ]    (captions)
-
-Place                  What's there                                 From us
-Kattoor Beach          Quiet sand, fishing boats, sunset ...         200 m
-Marari Beach           A wider beach with shacks and sun loungers    about 4 km
-Alappuzha Beach        The old pier, the lighthouse ...              about 10 km
-Alappuzha backwaters   Houseboats, shikara rides and canoe trips ... about 12 km
-Fort Kochi             Chinese fishing nets, cafés ...               about 55 km
-Distances are by road and approximate.
-```
-
-- On phones, the "What's there" column folds under each place name.
-- Components: `Table`.
-- Data: `places` in `src/lib/site.ts`.
 
 ### S6 Ask about your dates (enquiry form)
 
@@ -231,7 +216,7 @@ By road             Just off NH 66 between Alappuzha and Cherthala ...
 
 - **Get directions** opens Google Maps directions to the pin (9.5706202, 76.3059803).
 - **Open in Google Maps** opens the listing link you gave me.
-- The map is a hand-drawn SVG, not an embedded Google map. Its labels have a halo so the road never cuts through them.
+- The map is a hand-drawn SVG, not an embedded Google map. Its labels have a halo so the road never cuts through them. The user tried an embedded Google map and turned it down for its looks (2026-12-30).
 - Data: `gettingHere` in `src/lib/site.ts`.
 
 ### S8 Questions
@@ -254,7 +239,7 @@ Message us on WhatsApp or call ... ▸ Do you serve food?
 Marari Rose Paradise (large)          Korthussery Junction        (wa) WhatsApp
                                       Kattoor, Alappuzha          (ph) +91 89434 15172
                                       Kerala, India
-Rooms  The walk  Around Marari  Find us  Questions
+Rooms  Places nearby  Find us  Questions
 ───────────────────────────────────────────────
 Photos for this preview from Unsplash, by <photographer names>.
 ```
@@ -270,7 +255,6 @@ Photos for this preview from Unsplash, by <photographer names>.
 
 | What | How it behaves |
 |---|---|
-| Walk line (S2) | A paddy line on the palm band that fills as S2 scrolls through the screen; the beach dot is paddy too, the other dots mist. It is revealed with a clip, not scaled. It uses CSS scroll-driven animation. With reduced motion turned on, or in browsers without support, the line is simply drawn in full |
 | Room buttons (S3) | Select the room in S6, smooth-scroll to it and focus Dates |
 | Anchor links | Smooth scroll with 80 px clearance for the sticky header. Instant when reduced motion is on |
 | Mobile menu (G1) | Side sheet. It closes when a link is tapped |
@@ -288,9 +272,9 @@ Three colours, used by the 60-30-10 rule. Every other shade (muted text, borders
 
 | Share | Name | Hex | Token | Job |
 |---|---|---|---|---|
-| 60% | Sea mist | `#E6F2F1` | `--mist` → `background` | The calm of the sea. Background of every light section, the header, the phone bar, popovers, and the sea on the map. Text colour on palm bands |
+| 60% | Sea mist | `#E6F2F1` | `--mist` → `background` | The calm of the sea. Background of every light section except S3, the header, the phone bar, popovers, and the sea on the map. Text colour on palm bands |
 | 30% | Palm | `#123F31` | `--palm` → `foreground` | Kerala greenery. All text and headings on light sections, the S2 and S6 bands, the footer |
-| 10% | Paddy | `#A6D464` | `--paddy` → `primary` | Freshness. Only what you act on or follow: every filled button, the walk line and beach dot, the S2 distance labels, the map pin, selected dates, the focus ring on palm bands |
+| 10% | Paddy | `#A6D464` | `--paddy` → `primary` | Freshness. Only what you act on or look for: every filled button, the S2 distance labels, the map pin, selected dates, the focus ring on palm bands |
 
 Rules for using them:
 
@@ -311,12 +295,14 @@ Contrast, checked with a script that mixes in OKLab like the browser does:
 | Muted mist (76%) on palm | 6.5:1 |
 | Paddy on palm (S2 labels, focus ring) | 6.9:1 |
 | Palm on map land | 8.6:1 |
+| Palm on the Rooms band | 8.2:1 |
+| Muted palm (78%) on the Rooms band | 4.7:1 |
 
 Paddy against sea mist is only 1.5:1, which is why paddy is never used for text or thin lines on light sections. Buttons are still found by their palm text.
 
 The first two palettes (hibiscus pink, then a nine-colour green-and-sea set) were replaced because they used too many colours.
 
-`#3F7A4A` was considered as the accent and turned down (2026-12-29): it reaches only 2.3:1 against palm, so it would vanish on the walk and enquiry bands, and it reads as a lighter palm rather than a separate accent. Paddy stays.
+`#3F7A4A` was considered as the accent and turned down (2026-12-29): it reaches only 2.3:1 against palm, so it would vanish on the places and enquiry bands, and it reads as a lighter palm rather than a separate accent. Paddy stays.
 
 ### Type
 
@@ -330,7 +316,7 @@ The first two palettes (hibiscus pink, then a nine-colour green-and-sea set) wer
 | Hero headline | Fluid, 44 to 80 px |
 | Section headings | Fluid, 40 to 68 px |
 | Room names | 36 to 48 px |
-| Walk stop titles | 32 to 36 px |
+| Place names (S2) | 32 px |
 | Body serif | 17 to 22 px |
 
 ### Layout
@@ -373,11 +359,10 @@ Each is marked `CONFIRM` in the code.
 | Home-cooked breakfast and dinner on request | `faqs`, S4 |
 | Booking houseboats, shikaras and taxis | `faqs`, S4 |
 | Airport pickup | `gettingHere` |
-| Walk details: lane heading west, neighbours' gardens, shoes on the steps | S2 copy |
 
 ### Approximate
 
-All distances in S5 and S7 are estimated from map coordinates and labelled "about".
+S2 distances were measured with OpenStreetMap routing from the map pin (30 Dec 2026) and rounded. S7 distances are estimated from map coordinates. Both are labelled "about".
 
 ### Not on the site
 
@@ -392,16 +377,15 @@ All photos are free under the Unsplash License and stored in `src/assets/photos/
 | File | Used in | Shows | Photographer | Note |
 |---|---|---|---|---|
 | `hero-beach.jpg` | S1 | Palm-lined beach | Roshan Chakkeeri | |
-| `walk-home.jpg` | S2 | Red-tiled Kerala house | Dipu Chandran | Reads as the property: replace first |
-| `walk-lane.jpg` | S2 | Sandy path through palms | Faraz Ghori | Reads as the real lane: replace |
-| `walk-boats.jpg` | S2 | Striped fishing boat on sand | Praswin Prakashan | |
-| `walk-sea.jpg` | S2 | Sunset over the sea | Harish Krishna | Tagged Mararikulam on Unsplash |
+| `place-kattoor-beach.jpg` | S2 | Sunset over the sea | Harish Krishna | Tagged Mararikulam on Unsplash |
 | `room-family.jpg` | S3 | Bedroom (render) | Spacejoy | Reads as the real room: replace |
 | `room-double.jpg` | S3 | Bedroom with AC unit (render) | Thufeil M | Reads as the real room: replace |
 | `meals.jpg` | S4 | Appam with curries | Zoshua Colah | |
-| `around-marari.jpg` | S5 | Marari Beach umbrellas | Noufal PV | Really Marari Beach |
-| `around-backwaters.jpg` | S5 | Alappuzha houseboat | Abhishek Prasad | |
-| `around-fishing.jpg` | S5 | Two fishermen in a canoe | Snehal Krishna | |
+| `place-marari-beach.jpg` | S2 | Marari Beach umbrellas | Noufal PV | Really Marari Beach |
+| `place-alappuzha-beach.jpg` | S2 | Old pier posts at dusk | Sandip Jana | Tagged Alleppey on Unsplash |
+| `place-kumarakom.jpg` | S2 | Cormorants on a branch | Kunal Kalra | Taken in the Alleppey backwaters, not at the sanctuary |
+| `place-fort-kochi.jpg` | S2 | Chinese fishing net | gaurav kumar | Really Fort Kochi |
+| `place-backwaters.jpg` | S2 | Alappuzha houseboat | Abhishek Prasad | |
 
 ---
 
@@ -412,9 +396,9 @@ src/
   app/
     layout.tsx         Fonts, metadata, theme colour, skip link
     page.tsx           Section order
-    globals.css        Colours, type utilities, walk layout and animation
+    globals.css        Colours, type utilities, hero mist animation
     favicon.ico        Still the Next.js default
-  assets/photos/       The 11 photos above
+  assets/photos/       The 10 photos above
   components/
     icons/whatsapp.tsx WhatsApp glyph (lucide has no brand icons)
     site/              One file per section, plus:
@@ -431,12 +415,11 @@ src/
 
 ## 9. Known gaps
 
-- **Photos:** the four that read as the property itself (walk home, walk lane, both rooms) are stock.
+- **Photos:** the two that read as the property itself (both rooms) are stock.
 - **Favicon:** still the Next.js default. There's no social sharing image either.
 - **Reviews:** none, by choice. Real Google reviews could go in with the owner's agreement.
 - **Search:** no structured data (schema.org `LodgingBusiness`), sitemap or robots file.
 - **README:** still the create-next-app boilerplate.
-- **Git:** nothing is committed.
 
 ---
 
@@ -467,15 +450,14 @@ Skipped on purpose: online payment, live availability calendar, blog, newsletter
 
 1. S1 Hero
 2. S3 Rooms
-3. S2 The walk to the sea
+3. S2 Places nearby
 4. P1 Meet your host
 5. P2 Gallery
 6. S4 Staying with us and food
 7. P5 Experiences
-8. S5 Around Marari
-9. P3 Reviews
-10. P4 Rules and policies
-11. S6 Enquiry form
-12. S7 Find us
-13. S8 Questions
-14. G2 Footer
+8. P3 Reviews
+9. P4 Rules and policies
+10. S6 Enquiry form
+11. S7 Find us
+12. S8 Questions
+13. G2 Footer

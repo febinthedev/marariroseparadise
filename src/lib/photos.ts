@@ -4,32 +4,33 @@
  * keeping the same file names.
  */
 import heroBeach from "@/assets/photos/hero-beach.jpg"
-import walkHome from "@/assets/photos/walk-home.jpg"
-import walkLane from "@/assets/photos/walk-lane.jpg"
-import walkBoats from "@/assets/photos/walk-boats.jpg"
-import walkSea from "@/assets/photos/walk-sea.jpg"
 import roomFamily from "@/assets/photos/room-family.jpg"
 import roomBalcony from "@/assets/photos/room-double.jpg"
 import meals from "@/assets/photos/meals.jpg"
-import aroundMarari from "@/assets/photos/around-marari.jpg"
-import aroundBackwaters from "@/assets/photos/around-backwaters.jpg"
-import aroundFishing from "@/assets/photos/around-fishing.jpg"
+import kattoorBeach from "@/assets/photos/place-kattoor-beach.jpg"
+import marariBeach from "@/assets/photos/place-marari-beach.jpg"
+import alappuzhaBeach from "@/assets/photos/place-alappuzha-beach.jpg"
+import backwaters from "@/assets/photos/place-backwaters.jpg"
+import kumarakom from "@/assets/photos/place-kumarakom.jpg"
+import fortKochi from "@/assets/photos/place-fort-kochi.jpg"
 
 export const photos = {
   heroBeach,
-  walkHome,
-  walkLane,
-  walkBoats,
-  walkSea,
   roomFamily,
   roomBalcony,
   meals,
-  aroundMarari,
-  aroundBackwaters,
-  aroundFishing,
 }
 
 export const roomPhotos = {
   family: roomFamily,
   balcony: roomBalcony,
+} as const
+
+export const placePhotos = {
+  kattoorBeach,
+  marariBeach,
+  alappuzhaBeach,
+  backwaters,
+  kumarakom,
+  fortKochi,
 } as const

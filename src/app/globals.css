@@ -51,9 +51,9 @@
 /*
   Palette: three colours, used 60-30-10.
     60  sea mist  #E6F2F1  the calm of the sea; the field the page sits on
-    30  palm      #123F31  Kerala greenery; text, the walk and enquiry bands, the footer
-    10  paddy     #A6D464  freshness; only what you act on or follow: buttons,
-                           the walk line, the map pin
+    30  palm      #123F31  Kerala greenery; text, the places and enquiry bands, the footer
+    10  paddy     #A6D464  freshness; only what you act on or look for: buttons,
+                           distances, the map pin
   Every other shade below is mixed from these three. The one exception is
   --destructive, which only appears on a form error.
 */
@@ -97,7 +97,7 @@
 }
 
 /*
-  The "dark" scope is a palm-green band (the walk and the enquiry form). Mist
+  The "dark" scope is a palm-green band (places nearby and the enquiry form). Mist
   becomes the text, and paddy stays the one accent.
 */
 .dark {
@@ -174,155 +174,5 @@
 @keyframes mist-lift {
   from {
     opacity: 0.85;
-  }
-}
-
-/*
-  The walk to the sea. Phones: a vertical line down the left with stops
-  stacked beside it. Desktop: a four-column grid where photos stand on a
-  horizontal line and the text hangs beneath it.
-*/
-.walk-track {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 3.5rem;
-  padding-left: 2.75rem;
-  list-style: none;
-  view-timeline-name: --walk;
-}
-
-.walk-track::before,
-.walk-track::after {
-  content: "";
-  position: absolute;
-  top: 0.5rem;
-  bottom: 0.5rem;
-  left: 0.75rem;
-  width: 3px;
-  border-radius: 3px;
-}
-
-.walk-track::before {
-  background: color-mix(in oklab, var(--foreground) 16%, transparent);
-}
-
-.walk-track::after {
-  background: var(--primary);
-  animation-range: cover 8% cover 80%;
-}
-
-.walk-stop {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.walk-marker {
-  position: absolute;
-  top: 0.25rem;
-  left: -2.75rem;
-  display: flex;
-  width: 1.6875rem;
-  justify-content: center;
-}
-
-@media (min-width: 1024px) {
-  .walk-track {
-    display: grid;
-    grid-template-columns: 3fr 3fr 3fr 4fr;
-    grid-template-rows: auto 2.25rem auto;
-    column-gap: 2rem;
-    row-gap: 1.25rem;
-    padding-left: 0;
-  }
-
-  /* The line runs from the first stop to the last stop's dot. */
-  .walk-track::before,
-  .walk-track::after {
-    position: static;
-    grid-row: 2;
-    grid-column: 1 / 4;
-    align-self: center;
-    width: auto;
-    height: 3px;
-    margin-right: calc(-2rem - 0.5rem);
-  }
-
-  .walk-track::after {
-    animation-range: cover 15% cover 60%;
-  }
-
-  .walk-stop {
-    grid-row: 1 / span 3;
-    display: grid;
-    grid-template-rows: subgrid;
-    gap: 0;
-    row-gap: 1.25rem;
-  }
-
-  .walk-stop:nth-child(1) {
-    grid-column: 1;
-  }
-  .walk-stop:nth-child(2) {
-    grid-column: 2;
-  }
-  .walk-stop:nth-child(3) {
-    grid-column: 3;
-  }
-  .walk-stop:nth-child(4) {
-    grid-column: 4;
-  }
-
-  .walk-photo {
-    align-self: end;
-  }
-
-  .walk-marker {
-    position: static;
-    width: auto;
-    align-items: center;
-    justify-content: flex-start;
-  }
-}
-
-/* The walk-to-the-sea line fills as the section scrolls through view. */
-/* Revealed with a clip, so the rounded ends never stretch. */
-@keyframes walk-fill-x {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
-
-@keyframes walk-fill-y {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
-
-/* Without scroll-timeline support, or with reduced motion, the line is simply drawn in full. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .walk-track::after {
-      animation-name: walk-fill-y;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-duration: auto;
-      animation-timeline: --walk;
-    }
-
-    @media (min-width: 1024px) {
-      .walk-track::after {
-        animation-name: walk-fill-x;
-      }
-    }
   }
 }

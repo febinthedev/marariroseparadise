@@ -37,8 +37,7 @@ export function whatsappLink(message?: string) {
 
 export const navLinks = [
   { href: "#rooms", label: "Rooms" },
-  { href: "#walk", label: "The walk" },
-  { href: "#around", label: "Around Marari" },
+  { href: "#places", label: "Places nearby" },
   { href: "#find-us", label: "Find us" },
   { href: "#questions", label: "Questions" },
 ] as const
@@ -78,32 +77,50 @@ export const roomOptions: { id: RoomId; label: string }[] = [
   { id: "unsure", label: "Not sure yet" },
 ]
 
-// Distances are approximate road distances from the map pin.
+// Nearest first. Road distances from the map pin, measured with OpenStreetMap
+// routing (Dec 2026) and rounded. Kattoor Beach comes from the listings.
 export const places = [
   {
+    id: "kattoorBeach",
     name: "Kattoor Beach",
-    detail: "Quiet sand, fishing boats, sunset over the Arabian Sea",
-    distance: "200 m",
+    distance: "200 m, on foot",
+    detail: "Quiet sand, fishing boats in the early morning, and the sun setting into the Arabian Sea.",
+    alt: "The sun setting over the Arabian Sea, waves washing up the beach",
   },
   {
+    id: "marariBeach",
     name: "Marari Beach",
-    detail: "A wider beach with shacks and sun loungers",
     distance: "about 4 km",
+    detail: "Wide, pale sand with loungers and umbrellas. The one for a slow day by the water.",
+    alt: "Pink and green beach umbrellas on the sand at Marari Beach",
   },
   {
+    id: "alappuzhaBeach",
     name: "Alappuzha Beach",
-    detail: "The old pier, the lighthouse and evening snack stalls",
-    distance: "about 10 km",
+    distance: "about 9 km",
+    detail: "The remains of an old sea pier, a lighthouse, and snack stalls in the evening.",
+    alt: "Weathered posts of the old pier at Alappuzha Beach, a crow on one of them, at dusk",
   },
   {
+    id: "backwaters",
     name: "Alappuzha backwaters",
-    detail: "Houseboats, shikara rides and canoe trips through village canals",
-    distance: "about 12 km",
+    distance: "about 11 km",
+    detail: "Palm-lined canals and village life, seen from a houseboat, a shikara or a small canoe.",
+    alt: "A thatched houseboat on a palm-lined backwater canal near Alappuzha",
   },
   {
+    id: "kumarakom",
+    name: "Kumarakom Bird Sanctuary",
+    distance: "about 28 km",
+    detail: "Lakeside woods full of birds. Go early in the morning; migrating birds visit from November to February.",
+    alt: "Cormorants perched along a bare branch above the Kerala backwaters",
+  },
+  {
+    id: "fortKochi",
     name: "Fort Kochi",
-    detail: "Chinese fishing nets, cafés and old colonial streets",
-    distance: "about 55 km",
+    distance: "about 47 km",
+    detail: "Chinese fishing nets on the waterfront, cafés and old colonial streets. Give it a full day.",
+    alt: "A Chinese fishing net over the water at Fort Kochi under a pink evening sky",
   },
 ] as const
 
@@ -155,14 +172,13 @@ export const faqs = [
 
 export const photoCredits = [
   "Roshan Chakkeeri",
-  "Dipu Chandran",
-  "Faraz Ghori",
-  "Praswin Prakashan",
   "Harish Krishna",
   "Spacejoy",
   "Thufeil M",
   "Zoshua Colah",
   "Noufal PV",
+  "Sandip Jana",
   "Abhishek Prasad",
-  "Snehal Krishna",
+  "Kunal Kalra",
+  "gaurav kumar",
 ] as const
